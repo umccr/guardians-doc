@@ -25,7 +25,7 @@ import ArchitectureFloat from '../../../components/ArchitectureFloat.astro';
     <p>
         This work explores a Globus-based architecture for collaboration scenarios where data needs to
         be exchanged in a way that is structured, scalable, and easier to govern. The design is based
-        on Globus concepts and structure, using them to built a sharing pattern suited to our needs.
+        on Globus concepts and structure, using them to build a sharing pattern suited to our needs.
     </p>
 
     <p>
@@ -34,18 +34,18 @@ import ArchitectureFloat from '../../../components/ArchitectureFloat.astro';
         components such as gateways, mapped collections, and guest collections can be configured using
         service credentials, roles, and ACL-based access control.
     </p>
-    <h3>Proposed sharing model</h3>
+    <h2>Proposed sharing model</h2>
 
     <p>
         The proposed model follows an <strong>always-pull</strong> approach, where data is exposed in
-        a controlled staging location and pulled by the external collabs. This is intended to support both
+        a controlled staging location and pulled by the external collaborators. This is intended to support both
         one-off sharing of a defined dataset and longer-running program sharing where data is exchanged
         over time within an agreed scope. In both cases, sharing is expected to be governed by an agreement 
         defining, among other things, the underlying sharing structure
     </p>
 
 
-    <h3>Architecture and naming</h3>
+    <h2>Architecture and naming</h2>
 
     <p>
         A key part of the proposal is the use of a consistent naming convention  that carries the mapping
@@ -67,7 +67,7 @@ import ArchitectureFloat from '../../../components/ArchitectureFloat.astro';
     <p>
         For longer-running program sharing, a similar convention is used. Dedicated mapped collections 
         would be created for each program arrangement, with names that capture the platform, gateway context, 
-        organisation, andagreement, for example
+        organisation, and agreement, for example
         <code>CCGCM-&lt;Platform&gt;-&lt;GatewayCode&gt;-&lt;OrgCode&gt;-AGR&lt;YY&gt;&lt;NNN&gt;-P</code>.
         Guest collections and share units within those mapped collections would then follow the
         agreement-defined collaboration structure, commonly aligned to projects or sub-projects.

@@ -20,7 +20,7 @@ import costPerObject from '../../../assets/steps-s3-copy-costing/cost_per_object
         The steps-s3-copy includes a cost estimation feature that calculates the expected costs 
         of the copy operation. When enabled (`htmlReport: true`), the workflow produces an HTML report 
         containing cost estimates across three modelled components. Use it for pre-execution planning or 
-        post-run analysis, the report can be saved in the working bucket and destination bucket independently, 
+        post-run analysis. The report can be saved in the working bucket and destination bucket independently, 
         making it accessible from both sides of the transfer.
     </p>
 
@@ -88,7 +88,7 @@ import costPerObject from '../../../assets/steps-s3-copy-costing/cost_per_object
     <p>
         Comprehensive unit tests cover multiple AWS regions, storage classes, and edge cases (including 
         tiered egress and retrieval-speed variants). This keeps model changes safe: assumptions can be 
-        validated in isolation, and pricing updates or new scenarios can be introduced.
+        validated in isolation, and pricing updates or new scenarios can be introduced with confidence.
     </p>
 
 </article>

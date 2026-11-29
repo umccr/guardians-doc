@@ -15,12 +15,12 @@ Peter Diakumis
 ## Introduction
 
 Here we collect feedback from users of the Centre's Seqera Platform (provided by Australian
-Biocommons). It covers what worked well,
+BioCommons). It covers what worked well,
 what got in the way, and the smaller issues that were noticeable but did not block work.
 Users ran upstream Nextflow pipelines over large cohorts and used Studios
 for downstream analysis, including editing and running scripts directly against large BAM files.
 
-Specific blocking bugs have been raised with the Seqera team via Australian Biocommons (and
+Specific blocking bugs have been raised with the Seqera team via Australian BioCommons (and
 mostly fixed).
 
 ## User summary
@@ -29,7 +29,7 @@ mostly fixed).
 |--------|----------------------------|----------------|-----------------------------------------------------------|-------------------------------------------------------------------|-------------------|
 | User 1 | Junior bioinformatician    | Internal team  | Nextflow pipelines over large cohorts, Studios downstream | Launching and monitoring runs, debugging steps, exploring outputs | High              |
 | User 2 | Senior bioinformatician    | External group | Studios only, as a guest testing data access              | Editing and running scripts against full BAMs, producing plots    | None              |
-| User 3 | Research software engineer | Internal team  | Nextflow pipelines and studios. Testing only.             | Testing various features to ensure correctness of setup.          | High              |
+| User 3 | Research software engineer | Internal team  | Nextflow pipelines and Studios. Testing only.             | Testing various features to ensure correctness of setup.          | High              |
 | User 4 | Senior bioinformatician | Internal team  |              |           |               |
 
 ## Summary
@@ -85,7 +85,7 @@ dropdowns. This makes the platform much more usable for the Centre.
 
 ### Responsiveness
 
-The setup was described as "pretty amazing, not laggy at all", and
+The Studio environment was described as "pretty amazing, not laggy at all", and
 running scripts as "completely seamless". Users said they would
 happily use it again for future data access.
 
@@ -132,6 +132,6 @@ Pipelines need automatic resubmission built in, for example
 ## Takeaways
 
 1. Keep the strengths. Analysing data in place with Studios and monitoring cohort-scale runs are the most valued features. They are good arguments for adopting the platform.
-2. Reduce setup friction. Document and template Studio storage mounts, compute environments, permissions and proxy settings. Make support easy to reach when they fail.
+2. Reduce setup friction. Document and template Studio storage mounts, compute environments, permissions and proxy settings. Make support easy to reach when these fail.
 3. Speed up small tasks. Waiting for tasks to start hurts most for debugging and short jobs. Options include always-on or warm compute for interactive work, pre-pulled or cached containers, and a lightweight route for running quick scripts.
 4. Plan for Spot interruptions. Make retry or resubmission the default in shared pipeline configurations, not something each user has to add.

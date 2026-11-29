@@ -11,7 +11,7 @@ to properly configure workspaces.
 
 ## Usage
 
-Set the following environment variables to your details of your Seqera
+Set the following environment variables to the details of your Seqera
 instance.
 
 ```bash
@@ -26,5 +26,5 @@ do `assume our-account-name` which sets `AWS_ACCESS_KEY_ID` and
 profiles or any other supported technique with Terraform for providing
 AWS credentials.
 
-There is a step-by-step guide to this technique at the location where
-this repo is published.
+There is a step-by-step guide to this technique at
+[Seqera AWS workspaces with Terraform](https://guardians.ccgcm.dev/guides/seqera-setup/).

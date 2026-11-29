@@ -43,16 +43,16 @@ GUARDIANS TRE Working Group
 
 ## Summary
 
-The GUARDIANS TRE Working Group has spent 2026 investigating trusted research environments (TRE) for genomics. During
-this time, it reviewed the UK [SATRE specification](https://satre-specification.readthedocs.io/en/v2.0.1/) requirements,
+The GUARDIANS TRE Working Group has spent 2026 investigating trusted research environments (TREs) for genomics. During
+this time, it reviewed the UK [Standard Architecture for Trusted Research Environments (SATRE) specification](https://satre-specification.readthedocs.io/en/v2.0.1/) requirements,
 asking whether genomics differentiates itself enough that TRE operators and builders will need to
 build in specific genomics functionality.
-This report outlines the findings and compares SATRE requirements in the [SATRE for Genomics](../../requirements/satre-genomics/) page.
+This report outlines the findings, and the [SATRE for Genomics](../../requirements/satre-genomics/) page compares them with each SATRE requirement.
 
 The group's main finding is that SATRE is a good base for a genomics TRE. SATRE leaves each implementor to decide how to
-meet the spec, and has been written with multiple use-cases in mind. This means that the majority of its requirements
+meet the spec, and has been written with multiple use cases in mind. This means that the majority of its requirements
 apply unchanged. Genomic data does however sharpen familiar risks, some of which are considerations about identifiable,
-large scale data, and how compute and storage influences that. The working group noted that other health data carries
+large scale data, and how compute and storage influence that. The working group noted that other health data carries
 similar risks, and is already used by implementors of SATRE. SATRE itself is therefore deemed generally fit for genomics
 data. However, there are still some key differences, and this report contains recommendations for applying SATRE to
 genomics, some of which could be fed back to SATRE.
@@ -76,7 +76,7 @@ requirements. It was decided to record what genomics needs, even though that may
 The needs that are truly unique to genomics would be the ones that need extra emphasis to vendors or TRE operators, as
 they may not have been considered in other fields. Needs that aren't covered by SATRE but do appear in other fields that
 aren't just genomics also deserve a mention, and more work needs to be done to communicate with other fields and learn
-from their TRE usecases.
+from their TRE use cases.
 
 ## SATRE at a glance
 
@@ -158,7 +158,7 @@ genomics TRE and other fields.
 
 - Agreed: the requirements must describe dynamic compute as a capability, give the three forms as examples, and include
   clean-up.
-- Open: The review document proposes a new Mandatory requirement, however it's not clear whether the existing [2.1.15]
+- Open: The review document proposes a new Mandatory requirement; however, it's not clear whether the existing [2.1.15]
   could be made Mandatory instead, or whether recommended would be enough. Either way, clear description is important
   for this requirement.
 
@@ -173,8 +173,8 @@ closed until an established pattern exists ([#344](https://github.com/sa-tre/sat
 
 **What differs for genomics.** Genomics adds to this requirement because a workflow engine, such as Nextflow or CWL,
 requires compute created for each stage to function properly. This is how a lot of genomics work happens, and it depends
-on containers, genomics-specific tools and community pipelines. Often an out-of-date engine cannot run newer pipelines
-and distributed analysis, such as a Spark cluster for Hail, needs infrastructure beyond a single workspace. The group
+on containers, genomics-specific tools and community pipelines. Often an out-of-date engine cannot run newer pipelines.
+Distributed analysis, such as a Spark cluster for Hail, needs infrastructure beyond a single workspace. The group
 agreed that a researcher should not have to set up this kind of infrastructure themselves, and that the TRE operators
 should do so.
 
@@ -190,7 +190,7 @@ relatively cheap compared to the analysis, but needs an exception to the TRE's n
 can be difficult to implement as workflows are sensitive to specific reference versions. Any genomics TRE would need to
 account for this in some way, whether that's a general infrastructure problem or a TRE problem, and give custodians
 enough levers to control this. The group decided that alongside workflow engines and software sources, this was distinct
-enough to call-out in relation to a genomics TRE.
+enough to call out in relation to a genomics TRE.
 
 **What was decided.**
 
@@ -208,12 +208,12 @@ enough to call-out in relation to a genomics TRE.
 also expects the TRE to back data up ([2.6.01]), and to archive or delete it at the end of a project ([1.4.04],
 [3.1.09]).
 
-**What differs for genomics.** Genomics doesn't fundamentally conflict with the existing SATRE requirements, however at
+**What differs for genomics.** Genomics doesn't fundamentally conflict with the existing SATRE requirements; however, at
 genomics scale, each of these steps could be expensive. Objects can sometimes reach hundreds of gigabytes, with many
-small files in-between, and if using cloud services, restoring data from archive tiers can take hours to days. The group
+small files in between, and if using cloud services, restoring data from archive tiers can take hours to days. The group
 judged the genomics points on classification, ingress, egress and deletion to be notes about this scale.
 
-The bigger difference is the model of who holds the data. The group discussed the following models:
+The bigger difference is the model of who holds the data. The group discussed the following model:
 
 - **Core datasets** exist before and after any TRE project, and the custodian holds them.
 - **A TRE project** is a time-limited period of analysis. Its input is defined when it starts. It owns only its working
@@ -224,16 +224,16 @@ kept. There are possible exceptions, such as curated findings or variant classif
 shared resource.
 
 The model does not fix how data reaches a project. Views differed on whether reading data in place is essential to a
-TRE, however at genomics scale, avoiding a copy in each project saves storage and reduces risk. At the end of a project,
+TRE; however, at genomics scale, avoiding a copy in each project saves storage and reduces risk. At the end of a project,
 there could be terabytes of data remaining which requires adequate deletion. Generally the group assumed that deletion
 or withdrawal requests mid-project affect the next data release, not the current project, although this sits uneasily
 with participants' right to have their data deleted.
 
 All these factors represent a difference from other fields that simply copy data into their TRE in lower volumes, or
-with lesser deletion requirements. Noting that health data could have similar participant requirements for consent or
+with lesser deletion requirements. That said, health data can have similar participant requirements for consent or
 deletion.
 
-Additionally to this document, the review documents propose shared read-only storage, or API access such as GA4GH
+Beyond this report, the review documents propose shared read-only storage, or API access such as GA4GH
 htsget. [Costing a data-sharing platform](../costing-data-sharing-platform/costing-scrollytell/) models what different
 storage choices cost.
 
@@ -244,7 +244,7 @@ storage choices cost.
   this model.
 - Open: keeping curated findings in the TRE, the tools needed to carry out a deletion policy, and what happens to
   derived data at the end of a project.
-- Proposed: a new requirement to avoid copies of large datasets, ingress from archive storage, API access to genomic
+- Proposed: new requirements on avoiding copies of large datasets, ingress from archive storage, API access to genomic
   data, and backups by type of data.
 
 <TopicEntries topic="Storage and data lifecycle" />
@@ -324,7 +324,7 @@ control, output checking and data discovery. It still has to write up the cost s
 that are unique to genomics and needs shared with other fields.
 
 **Where to start building.** Members' informal accounts of platforms they had used showed few that combine TRE controls
-with genomics compute. Platforms had some required components of a genomics TRE, such as workflow management or scalable
+with genomics compute. Each platform had some required components of a genomics TRE, such as workflow management or scalable
 compute, but lacked others, such as proper airlock controls, native workflow management or automatic scaling.
 
 It was left open whether to start from a genomics platform and add TRE controls, or start from a TRE and add genomics

@@ -15,21 +15,21 @@ import DrawioDiagram from "../../../components/DrawioDiagram.astro";
   <LinkCard className="w-1/2" title="GitHub" href="https://github.com/umccr/data-releaser" />
   <p>
     This is a command line tool, written in Go, that centre administrators use to give researchers access to genomic
-    data, either for a set period or with no end date. It primarily runs in a dedicated data account that covers the
+    data, either for a set period or with no end date. It primarily runs in the Data Control account and covers the
     whole life of a release, including granting access, extending it, revoking it and cleaning up afterwards. It
     addresses the data release user stories, which cover sharing data with
     researchers inside the organisation, such as into a Seqera workspace, as well as releasing it to another
     organisation or researcher.
   </p>
-  <p>The tool releases data in one of two ways, either by using S3 policies or by using htsget with VPC lattice.</p>
+  <p>The tool releases data in one of two ways, either by using S3 policies or by using htsget with VPC Lattice.</p>
   <ul>
     <li>
       **htsget.** For a htsget release, the researcher streams regions of named sequencing libraries through
       [htsget-rs](../htsget-rs) over a private AWS VPC Lattice connection, as described in [AWS-native data
       sharing](../../guides/aws-native-data-sharing). The data releaser is a tool that implements the end-to-end
-      connection between these two. The tool looks up each library's BAM file in a data warehouse and records a share
-      for the researcher's AWS account. htsget-rs checks requests against that record through the tool's authorisation
-      service which htsget-rs enforces.
+      connection between the researcher and htsget-rs. The tool looks up each library's BAM file in a data warehouse and records a share
+      for the researcher's AWS account. htsget-rs checks each request against that record by calling the tool's authorisation
+      service, and enforces its decision.
     </li>
   </ul>
   <DrawioDiagram
@@ -81,12 +81,12 @@ import DrawioDiagram from "../../../components/DrawioDiagram.astro";
     </ul>
   </p>
   <p>
-    The htsget mechanism can share precise reads level data, with plans to include variant level data. Which means that
+    The htsget mechanism can share precise read-level data, with plans to include variant-level data. This means that
     the access control can be configured to share only certain regions of BAMs, unlike the S3 mechanism which shares
     whole files.
   </p>
   <p>
-    Researchers never use the tool themselves. In the [CUP data guide](../../guides/apply-and-use-cup-data), centre
+    Researchers never use the tool themselves. In the [Cancer of Unknown Primary (CUP) data guide](../../guides/apply-and-use-cup-data), centre
     staff run `stage` and `share` after a data access committee approves an application in REMS. The researcher then
     gets an email when the data is ready in their Seqera workspace.
   </p>

@@ -8,9 +8,9 @@ sidebar:
 
 | Data                         | Examples                                  | Owner         | Sensitivity                       | Where                         |
 |------------------------------|-------------------------------------------|---------------|-----------------------------------|-------------------------------|
-| Genomic data objects         | BAM, CRAM, FASTQ, VCF, BCF and indexes    | Information Asset Owner     | Controlled (potentially identifying) | Dataset Storage (S3)        |
-| Clinical / phenotypic data   | FHIR resources, Phenopackets              | Information Asset Owner     | Controlled (identifying)          | Dataset Storage (S3)          |
-| Dataset metadata             | Manifests, RO-Crate / DCAT descriptions   | Information Asset Owner     | Usually open or low sensitivity   | Dataset Storage (S3)          |
+| Genomic data objects         | BAM, CRAM, FASTQ, VCF, BCF and indexes    | Information Asset Owner     | Controlled (potentially identifying) | Data Cache (S3)             |
+| Clinical / phenotypic data   | FHIR resources, Phenopackets              | Information Asset Owner     | Controlled (identifying)          | Data Cache (S3)               |
+| Dataset metadata             | Manifests, RO-Crate / DCAT descriptions   | Information Asset Owner     | Usually open or low sensitivity   | Data Cache (S3)               |
 | Checksums                    | `.sums` files                             | Node          | Low                               | Next to each object           |
 | Access applications and entitlements | Forms, approvals, licences        | Node (on behalf of the Information Asset Owner) | Personal information (Data Consumers) | REMS database   |
 | Audit and access logs        | CloudTrail, S3 access logs, htsget logs   | Node          | Personal information              | **TODO**                      |

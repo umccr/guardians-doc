@@ -81,7 +81,7 @@ These internal movements rarely dominate the bill.
 - **Cross-account transfers (same AWS region)**: Cross-account transfers can be implemented via bucket policies or VPC endpoints at negligible egress cost. 
 This is significantly cheaper than moving data across regions.
 
-- **Cross-region transfers**: Cross-region transfers incur per-GB charges (typically of the order of ~$0.02/GB, varying by region pair). These costs 
+- **Cross-region transfers**: Cross-region transfers incur per-GB charges (typically of the order of $0.02/GB, varying by region pair). These costs 
 matter most when replicating large datasets for resilience, compliance, or performance. Cross-region transfers are often the first clear source of 
 non-trivial data movement cost.
 
@@ -161,9 +161,9 @@ patterns and caching for cost.
 **AWS managed services** (e.g. S3 Batch Operations, DataSync, Transfer Family)
 
 - Pros: lower operational burden; built-in scalability and reliability.
-- Cons: less tailored to specific workloads; have higher per-GB or per-operation costs.
+- Cons: less tailored to specific workloads; can have higher per-GB or per-operation costs.
 
-A lightweight custom service built on core AWS primitives often strikes a good balance (see e.g. [Steps S3 Copy](/guardians-doc/technology/steps-s3-copy))
+A lightweight custom service built on core AWS primitives often strikes a good balance (see e.g. [Steps S3 Copy](/technology/steps-s3-copy/)).
  However, understanding the cost trade-offs between custom and managed approaches is essential for your platform's long-term sustainability.
  
 
@@ -217,7 +217,7 @@ Data movement cost is event-driven, not gradual. Unlike storage, which grows ste
  data movement spikes when you make architectural choices—replicate to a new region, let partners download freely, or scale to new collaborators. 
  This makes data movement both easier to control and easier to get wrong.
  
- The table below summarises modeled monthly data movement costs for the ISP and CSP scenarios. The assumptions behind these estimates are described in the [Assumptions](#assumptions) section. Costs are shown in USD.
+ The table below summarises modelled monthly data movement costs for the ISP and CSP scenarios. The assumptions behind these estimates are described in the [Assumptions](#assumptions) section. Costs are shown in USD.
 
 <CostTable table="data-movement" />
 

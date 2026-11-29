@@ -30,7 +30,7 @@ import ArchitectureFloat from '../../../components/ArchitectureFloat.astro';
             <li>Avoid unnecessary work by reusing checksums that already exist natively in the
             object store, such as S3 ETags and `HeadObject` metadata.</li>
             <li>Source credentials from environment variables or AWS Secrets Manager, and target
-            S3-compatible stores outside AWS, such as Ceph or GCP.</li>
+            S3-compatible stores outside AWS, such as Ceph or Google Cloud Storage.</li>
         </ul>
     </p>
     <p>
@@ -45,7 +45,7 @@ import ArchitectureFloat from '../../../components/ArchitectureFloat.astro';
     <p>
         When copying, `copyrite` behaves like a sync, it only transfers an object if it is absent
         or has mismatched checksums, and uses server-side `CopyObject` where possible to avoid
-        downloading and re-uploading. It avoid re-calculating ETags if possible, verifies the destination
+        downloading and re-uploading. It avoids recalculating ETags where possible and verifies the destination
         against the source once. A statistics JSON block is outputted, which we plan to integrate into cost
         reporting with [`steps-s3-copy`](../steps-s3-copy) and [`curtrail`](../curtrail). This works towards our
         requirement to keep copy [costs controllable and minimised](../../requirements/data-copying).

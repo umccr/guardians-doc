@@ -19,9 +19,7 @@ out of the box, so our solution may require a combination of these standards or 
 
 ### RO-Crate
 
-```
-<https://www.researchobject.org/ro-crate/>
-```
+[https://www.researchobject.org/ro-crate/](https://www.researchobject.org/ro-crate/)
 
 RO-Crate is a method to create datasets and annotate them with metadata so that they are sharable according
 to FAIR principles. The applications of an RO-Crate include containing a set of files with metadata
@@ -32,31 +30,25 @@ consumers and Information Asset Owners to interact with datasets using a common 
 
 ### DCAT 3.0
 
-```
-<https://www.w3.org/TR/vocab-dcat-3/>
-```
+[https://www.w3.org/TR/vocab-dcat-3/](https://www.w3.org/TR/vocab-dcat-3/)
 
-DCAT 3.0 (Data Catalog Vocabulary) is a standardized metadata vocabulary designed to facilitate the description and organization of datasets within distributed data environments, analogous to how bibliographic cataloging systems enable systematic resource discovery in libraries.
+DCAT 3.0 (Data Catalog Vocabulary) is a standardised metadata vocabulary designed to facilitate the description and organisation of datasets within distributed data environments, analogous to how bibliographic cataloguing systems enable systematic resource discovery in libraries.
 
-DCAT 3.0 supports comprehensive description of individual datasets and dataset collections (catalogs), enables specification of inter-dataset relationships, accommodates multiple distribution channels and formats for identical datasets, and incorporates data quality and usage metadata. The standard additionally provides mechanisms for describing access rights, licensing terms, and usage constraints.
+DCAT 3.0 supports comprehensive description of individual datasets and dataset collections (catalogues), enables specification of inter-dataset relationships, accommodates multiple distribution channels and formats for identical datasets, and incorporates data quality and usage metadata. The standard additionally provides mechanisms for describing access rights, licensing terms, and usage constraints.
 
 ### Portable Format for Biomedical Data
 
-```
-<https://uc-cdis.github.io/pypfb/>
-```
+[https://uc-cdis.github.io/pypfb/](https://uc-cdis.github.io/pypfb/)
 
-The Portable Format for Biomedical Data (PFB) is a self-describing serialization format specifically designed for bulk biomedical research data. Built on Apache Avro, PFB encapsulates four critical components in a single file: the data model, data dictionary, the actual data, and pointers to third-party controlled vocabularies. This approach ensures that anyone receiving a PFB file has everything needed to understand and work with the dataset, as the schema and metadata travel with the data itself.
+The Portable Format for Biomedical Data (PFB) is a self-describing serialisation format specifically designed for bulk biomedical research data. Built on Apache Avro, PFB encapsulates four critical components in a single file: the data model, data dictionary, the actual data, and pointers to third-party controlled vocabularies. This approach ensures that anyone receiving a PFB file has everything needed to understand and work with the dataset, as the schema and metadata travel with the data itself.
 
-PFB uses an entity-relationship model where data is organized as linked entities with defined relationships (one-to-one, one-to-many, etc.), making it particularly suitable for complex biomedical datasets that involve participants, samples, genomic data, and clinical information.
+PFB uses an entity-relationship model where data is organised as linked entities with defined relationships (one-to-one, one-to-many, etc.), making it particularly suitable for complex biomedical datasets that involve participants, samples, genomic data, and clinical information.
 
 ### Phenopackets
 
-```
-<https://github.com/phenopackets>
-```
+[https://github.com/phenopackets](https://github.com/phenopackets)
 
-Phenopackets is a GA4GH-standardised file format designed to facilitate the sharing of phenotypic and clinical information about individual patients or biosamples, particularly in the context of rare disease, cancer, and complex disease genomics. The format is built on Google's Protocol Buffers (protobuf) and can be serialized in JSON, YAML, or binary formats, creating machine-readable representations that associate phenotypic abnormalities with diseases and patients, including details about age, sex, onset, and clinical evidence.
+Phenopackets is a GA4GH-standardised file format designed to facilitate the sharing of phenotypic and clinical information about individual patients or biosamples, particularly in the context of rare disease, cancer, and complex disease genomics. The format is built on Google's Protocol Buffers (protobuf) and can be serialised in JSON, YAML, or binary formats, creating machine-readable representations that associate phenotypic abnormalities with diseases and patients, including details about age, sex, onset, and clinical evidence.
 
 
 ## Solution Design
@@ -108,7 +100,7 @@ Leaning toward RO-Crates as the fundamental standard. Because we are looking at 
 
 ### Our Submission Batch Manifest
 
-Think AG `manifest.txt` but better. Is it a `ro-crate-metadata.json` per batch? Is it something in RO-Crates-like format that lives per batch — but which contributes to an output `ro-crate-metadata` customised for the Consumer?
+Think Australian Genomics (AG) `manifest.txt` but better. Is it a `ro-crate-metadata.json` per batch? Is it something in RO-Crates-like format that lives per batch — but which contributes to an output `ro-crate-metadata` customised for the Consumer?
 
 Key rule: **EVERY OBJECT in a batch MUST BE mentioned. And every object mentioned MUST exist.**
 
@@ -141,15 +133,15 @@ Are checksums _in_ the dataset or external to the dataset? Options:
 **Main flow of the process:**
 
 - *Producer Submission*
-- Submits datasets in batches.
-- Can amend or delete previously submitted datasets at any time.
-- A single participant's data can be spread across multiple batches.
+  - Submits datasets in batches.
+  - Can amend or delete previously submitted datasets at any time.
+  - A single participant's data can be spread across multiple batches.
 - *Information Asset Owner Oversight*
-- Maintains full visibility over all datasets.
-- Ensures data is accessible to approved consumers.
+  - Maintains full visibility over all datasets.
+  - Ensures data is accessible to approved consumers.
 - *Consumer Access*
-- Retrieves available datasets.
-- Receives checksums for verification of data integrity.
+  - Retrieves available datasets.
+  - Receives checksums for verification of data integrity.
 
 **Main requirements:**
 
@@ -190,9 +182,7 @@ A standard for bundling data together with its descriptive metadata defined in J
 
 ### Integrity Checking — BagIt Specification
 
-```
-<https://www.rfc-editor.org/rfc/rfc8493.html>
-```
+[https://www.rfc-editor.org/rfc/rfc8493.html](https://www.rfc-editor.org/rfc/rfc8493.html)
 
 Defines rules for how a manifest (checksum) should look. Specifies:
 - How the checksums file will look
@@ -206,7 +196,7 @@ Enables checksum verification before submitting a batch. Does not protect agains
 
 Reference implementation: `<https://github.com/umccr/guardian-dataset-formatter/tree/main/study-a>`
 
-**Batch-001:** Submit BAM and VCF for study A001
+**Batch-001:** Submit BAM and VCF for sample A001
 
 ```
 Dataset (batch-001)
@@ -279,24 +269,24 @@ tool diff <batch-001> <batch-002>
 ### Todo / Investigate
 
 - How do we mark any deletion if the producer accidentally uploads data?
-- Investigate if there is a maximum size for ro-crate JSON
+- Investigate if there is a maximum size for RO-Crate JSON
 - Investigate how well to verify checksum within the batch — BAM files could get really large and it might take a while to complete checksum verification
-- Create ro-crate profiles/rules for this specification
+- Create RO-Crate profiles/rules for this specification
 
 ## Action Items
 
 ### Local Tool for Submitter
 
-- Create a profile for the ro-crate for individual batch
-- Checks for the submitted ro-crate against the profile and completeness of all files in the ro-crate and vice versa — all files are in the ro-crate
+- Create a profile for the RO-Crate for individual batch
+- Check the submitted RO-Crate against the profile, and that every file is listed and every listed file exists
 - Check for BagIt compliance within the batch
 - Verify checksums against the BagIt specifications
-- A tool to help submitter to create ro-crate for its submission
+- A tool to help submitter to create RO-Crate for its submission
 
 ### Ready for Submitter
 
 - RO-Crate profiles for the root study
-- Compute master ro-crate for the entire study based on batch ro-crate
-- Diff with the existing local batch (which plans to submit) against what is already in the submitted crate
+- Compute root RO-Crate for the entire study based on batch RO-Crate
+- Diff a local batch (before submission) against what is already in the submitted crate
 
-Other metadata that is more into the participant information would explore other options such as DCAT or Phenopackets.
+Participant-level metadata may need other standards, such as Phenopackets (or DCAT for catalogue-level description).

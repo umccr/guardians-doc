@@ -186,7 +186,7 @@ a necessary cost of doing business.
 ## Storage cost at a glance
 
 Storage cost is the part of the budget that grows visibly over time: as more data is produced and retained, 
-and as more copies are created for partners and resilience. The table below summarises modeled monthly storage costs
+and as more copies are created for partners and resilience. The table below summarises modelled monthly storage costs
 for the ISP and CSP scenarios, broken down by main components. The assumptions behind these estimates are described in
  [Assumptions](#assumptions). Costs are shown in USD.
 
@@ -194,7 +194,7 @@ for the ISP and CSP scenarios, broken down by main components. The assumptions b
 
 ### Assumptions
 
-The assumptions below define the data volumes, storage classes, catalogue, and replication modeled for each platform.
+The assumptions below define the data volumes, storage classes, catalogue, and replication modelled for each platform.
 
 Volumes use decimal units: 1 TB = 1,000 GB. Active and archived outputs refer to separate sets of projects.
 
@@ -255,7 +255,7 @@ AWS pricing references:
 
 - Replicate all 15 TB of active curated outputs to one additional AWS region, for a 15 TB replica.
 - Do not replicate archived outputs; partner-managed copies are excluded.
-- Data transfer used to create and update replicas is counted under data movement, not storage.
+- Data transfer used to create and update replicas is counted under [data movement](../data-movement-egress/#assumptions), not storage.
 
 AWS pricing references:  
 [S3 replication and multi‑region storage](https://aws.amazon.com/s3/pricing/).
