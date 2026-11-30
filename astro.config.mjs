@@ -60,6 +60,7 @@ export default defineConfig({
                         label: 'Detailed Designs',
                         items: [
                             "solution-architecture/dataset-formatting",
+                            "solution-architecture/data-releaser",
                         ]
                     },
                 ]
