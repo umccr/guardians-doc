@@ -26,8 +26,8 @@ import ArchitectureFloat from "../../../components/ArchitectureFloat.astro";
         **htsget.** The researcher streams regions of named sequencing libraries through [htsget-rs](../htsget-rs)
         over a private AWS VPC Lattice connection, as described in [AWS-native data
         sharing](../../guides/aws-native-data-sharing). The tool looks up each library's BAM file in a data warehouse
-        and records a share for the researcher's AWS account. htsget-rs checks every request against that record
-        through the tool's authorisation service.
+        and records a share for the researcher's AWS account. htsget-rs checks each request against that record by
+        calling the tool's authorisation service, and enforces its decision.
       </li>
       <li>
         **S3.** The tool stages a whole dataset into a cache bucket of its own, encrypted with its own KMS key, using
@@ -74,7 +74,7 @@ import ArchitectureFloat from "../../../components/ArchitectureFloat.astro";
     regions, and variant level data is planned.
   </p>
   <p>
-    Researchers never use the tool themselves. In the [CUP data guide](../../guides/apply-and-use-cup-data), centre
+    Researchers never use the tool themselves. In the [Cancer of Unknown Primary (CUP) data guide](../../guides/apply-and-use-cup-data), centre
     staff run `stage` and `share` after a data access committee approves an application in REMS. The researcher then
     gets an email when the data is ready in their Seqera workspace.
   </p>

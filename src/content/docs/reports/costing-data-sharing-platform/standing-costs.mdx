@@ -93,9 +93,9 @@ However, the platform's own metadata and configuration occupy a small but persis
 
 Secure data sharing requires identity and access control infrastructure:
 
-- **Identity Provider (IdP) integration** ([AWS IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html) or [AWS Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-cognito.html)) enables user authentication. Integration with an existing organisational IdP typically has minimal standing cost, while managed services like AWS Cognito incur per-user or per-authentication charges.
+- **Identity Provider (IdP) integration** ([AWS IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html) or [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-cognito.html)) enables user authentication. Integration with an existing organisational IdP typically has minimal standing cost, while managed services like Amazon Cognito incur per-user or per-authentication charges.
 
-- **AWS IAM roles and policies** ([AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)) define who can access what. While defining roles and policies is free, the infrastructure that evaluates them contributes to the platform's operational cost.
+- **AWS IAM roles and policies** ([AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)) define who can access what. There is no charge for defining roles and policies or for evaluating them, so IAM itself adds no standing cost.
 
 - **AWS KMS (Key Management Service)** ([AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)) manages encryption keys for data at rest. Each customer‑managed key incurs a small monthly fee, plus charges per cryptographic operation.
 
@@ -144,7 +144,7 @@ An ISP is used within a single organisation by one or more teams. Because access
 - Some components can scale down during low activity. For example, metadata synchronisation or data validation jobs can run on a schedule rather than continuously.
 
 
-### Cross Organisation Sharing Platform 
+### Cross-Organisation Sharing Platform 
 
 A CSP regularly shares data with external partner organisations. This requires more infrastructure to stay ready:
 
@@ -196,14 +196,14 @@ even when nothing much is happening. It comes from five main sources:
 An [internal sharing platform (ISP)](#internal-sharing-platform) typically has a lower standing cost because it can rely on simpler networking, lighter audit requirements, and more flexible scaling. A [cross‑organisation sharing platform (CSP)](#cross-organisation-sharing-platform) typically has a higher standing cost because it must keep external entry points ready, support complex identity federation, maintain detailed audit trails, and often use multi‑account architectures for isolation.
 
 
-The table below summarises modeled monthly standing costs for each component in the ISP and CSP scenarios.
+The table below summarises modelled monthly standing costs for each component in the ISP and CSP scenarios.
 The assumptions behind these estimates are described in the following section. Costs are shown in USD.
 
 <CostTable table="standing" />
 
 
 
-## Assumptions
+### Assumptions
 
 The assumptions below define the services and usage for each standing-cost component in both platform scenarios.
 

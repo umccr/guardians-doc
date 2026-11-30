@@ -1,6 +1,6 @@
 ---
 title: Sustainability Plan
-description: How the GUARDIANS Genomic Data Nodes could be sustained beyond the project's grant funding.
+description: How the GUARDIANS genomic data nodes could be sustained beyond the project's grant funding.
 ---
 
 **v 0.1**
@@ -29,7 +29,7 @@ Phase I has produced a working set of genomic data node capabilities: secure dat
 
 ### Components in use
 
-The genomic data node concept still holds, alongside a Trusted Research Environment (TRE) rather than replacing it. Many of the Phase I tools for moving, checking and granting access to data will be used directly in Phase II, the next stage of the project.
+The genomic data node concept still holds: a node sits alongside a Trusted Research Environment (TRE) rather than replacing it. Many of the Phase I tools for moving, checking and granting access to data will be used directly in Phase II, the next stage of the project.
 
 - **htsget-rs.** A production server that streams regions of genomic files (BAM, CRAM, VCF) without copying whole datasets. In production at CCGCM and other organisations, and the basis of our cross-organisation data sharing.
 - **REMS Terraform Provider.** Manages data access forms, workflows, licences and catalogue items in REMS as version-controlled code, using Terraform, an infrastructure-as-code tool. Production grade, with no alternative available.
@@ -41,7 +41,7 @@ The genomic data node concept still holds, alongside a Trusted Research Environm
 
 ### Explored and set aside
 
-As the innovation component of GUARDIANS Phase I, CCGCM explored a number of avenues that, while useful, will not be taken forward. This includes curtrail, replaced by AWS CloudWatch Logs in Parquet format; orcabus-elsa-data as an interface to CCGCM data sets, and our IPv6 exploration. Their findings have informed the Phase II design.
+As the innovation component of GUARDIANS Phase I, CCGCM explored a number of avenues that, while useful, will not be taken forward. These include curtrail, replaced by AWS CloudWatch Logs in Parquet format; orcabus-elsa-data, as an interface to CCGCM data sets; and our IPv6 exploration. Their findings have informed the Phase II design.
 
 ### Already in CCGCM's own production service
 
@@ -51,7 +51,7 @@ Designing components for use in both our own production service and national dat
 
 ## Why sustaining it is hard
 
-All CCGCM software is open source and accepts community contributions. CCGCM will keep maintaining the set of components listed above as the organisation plans to use a hardened Seqera platform as its own research environment, and as a step towards a TRE. This is not an institutional guarantee of long-term sustainability, and the resourcing approach comes with limitations.
+All CCGCM software is open source and accepts community contributions. CCGCM will keep maintaining the components listed above, because it plans to use a hardened Seqera Platform as its own research environment and as a step towards a TRE. This is not an institutional guarantee of long-term sustainability, and the resourcing approach comes with limitations.
 
 ### Grant-funded development
 

@@ -2,17 +2,24 @@
 
 [![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
 
+Source for the GUARDIANS documentation site, published at <https://guardians.ccgcm.dev>.
+
 ## 🚀 Project Structure
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+The main folders and files are:
 
 ```
 .
+├── example-projects/     # runnable examples referenced by the guides
+├── not-for-publishing/   # drafts and notes (plus the LikeC4 architecture model)
 ├── public/
+├── scripts/              # costing report calculator and plot generator
 ├── src/
 │   ├── assets/
+│   ├── components/
 │   ├── content/
 │   │   └── docs/
+│   ├── data/
 │   └── content.config.ts
 ├── astro.config.mjs
 ├── package.json
@@ -61,6 +68,7 @@ Tables and "Typical cost" lines update on the next `bun run build` / `dev`. The 
 ### Not generated from the calculator
 
 The assumptions written in the `.mdx` pages (quantities, request volumes, transfer sizes) and the general per-GB reference prices in `data-movement-egress.mdx` are prose.
+
 ## 🏛️ Architecture diagrams (LikeC4)
 
 | What | Where |
