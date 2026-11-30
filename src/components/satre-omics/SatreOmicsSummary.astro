@@ -1,12 +1,12 @@
 ---
-// The summary on the SATRE for Genomics page: a list with one row for each
-// genomics entry except the unchanged ones, which the reader can search and
+// The summary on the SATRE for Omics page: a list with one row for each
+// omics entry except the unchanged ones, which the reader can search and
 // filter. A row links to the full entry further down the same page.
 //
 // The filters are a <form>, and the script keeps the form's values in the
 // page address, for example `?topic=Scalable+compute&status=open`.
-import { EntryStatus, EntryType, statusLabels, topicsOf, typeLabels } from '../../data/satre/genomics-entries';
-import { differences as entries } from '../../data/satre/genomics-views';
+import { EntryStatus, EntryType, statusLabels, topicsOf, typeLabels } from '../../data/satre/omics-entries';
+import { differences as entries } from '../../data/satre/omics-views';
 import EntryList from './EntryList.astro';
 
 const menus = [

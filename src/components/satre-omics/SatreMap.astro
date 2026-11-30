@@ -1,15 +1,15 @@
 ---
 // A map of SATRE, with one square for each requirement, grouped by pillar and
-// capability. A square is coloured by the status of the genomics entry on that
-// requirement, and grey if it has no genomics difference. A new genomics
+// capability. A square is coloured by the status of the omics entry on that
+// requirement, and grey if it has no omics difference. A new omics
 // requirement is a round mark at the end of the capability that it belongs to.
 //
 // Every capability gets a row of its own, in SATRE's order. A row with a
-// genomics difference links to its entries, and a row without one is grey.
+// omics difference links to its entries, and a row without one is grey.
 import { SATRE_VERSION, SATRE_SPEC_URL } from '../../data/satre/satre';
-import { EntryStatus, fullEntryHref, statusLabels } from '../../data/satre/genomics-entries';
-import { mapTotals, pillarGroups, plural } from '../../data/satre/genomics-views';
-import type { CapabilityGroup } from '../../data/satre/genomics-views';
+import { EntryStatus, fullEntryHref, statusLabels } from '../../data/satre/omics-entries';
+import { mapTotals, pillarGroups, plural } from '../../data/satre/omics-views';
+import type { CapabilityGroup } from '../../data/satre/omics-views';
 import Mark from './Mark.astro';
 
 interface Props {
@@ -24,8 +24,8 @@ const describe = (c: CapabilityGroup) => {
 	const onRequirements = c.differences.length - c.newRequirements.length;
 	return [
 		plural(c.requirements.length, 'SATRE requirement'),
-		onRequirements > 0 && `${onRequirements} with a genomics position`,
-		c.newRequirements.length > 0 && plural(c.newRequirements.length, 'new genomics requirement'),
+		onRequirements > 0 && `${onRequirements} with an omics position`,
+		c.newRequirements.length > 0 && plural(c.newRequirements.length, 'new omics requirement'),
 	]
 		.filter(Boolean)
 		.join(', ');
@@ -36,8 +36,8 @@ const describe = (c: CapabilityGroup) => {
 	<figcaption class="mb-3 text-base text-gray-700">
 		<strong class="text-gray-900">{totals.asWritten} of the {totals.requirements} requirements</strong> in pillars{' '}
 		{new Intl.ListFormat('en-AU').format(groups.map((p) => p.index))} of{' '}
-		<a href={SATRE_SPEC_URL} class="text-accent-600 underline">SATRE v{SATRE_VERSION}</a> apply to genomics as written.
-		Each square is one requirement. The coloured squares are the {totals.changed} with a genomics difference, and the
+		<a href={SATRE_SPEC_URL} class="text-accent-600 underline">SATRE v{SATRE_VERSION}</a> apply to omics as written.
+		Each square is one requirement. The coloured squares are the {totals.changed} with an omics difference, and the
 		round marks are {totals.newRequirements} new requirements.
 	</figcaption>
 

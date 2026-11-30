@@ -1,16 +1,16 @@
-// Groups the genomics entries by SATRE pillar and capability for the SATRE map,
+// Groups the omics entries by SATRE pillar and capability for the SATRE map,
 // and counts them by status for the lists and the table in the report.
 
 import { satreRequirements } from './satre';
-import { EntryStatus, genomicsEntries, isDifference, isNew, statusLabels } from './genomics-entries';
-import type { GenomicsEntry } from './genomics-entries';
+import { EntryStatus, omicsEntries, isDifference, isNew, statusLabels } from './omics-entries';
+import type { OmicsEntry } from './omics-entries';
 
-export const differences = genomicsEntries.filter(isDifference);
+export const differences = omicsEntries.filter(isDifference);
 
 /**
  * How many of the entries have each status.
  */
-export function countByStatus(entries: GenomicsEntry[]) {
+export function countByStatus(entries: OmicsEntry[]) {
 	const counts = new Map<EntryStatus, number>();
 	for (const e of entries) counts.set(e.status, (counts.get(e.status) ?? 0) + 1);
 	return counts;
@@ -19,7 +19,7 @@ export function countByStatus(entries: GenomicsEntry[]) {
 /**
  * The status phrase, e.g. "2 open · 4 proposed".
  */
-export function statusPhrase(entries: GenomicsEntry[]): string {
+export function statusPhrase(entries: OmicsEntry[]): string {
 	const counts = countByStatus(entries);
 	return EntryStatus.options
 		.flatMap((s) => (counts.has(s) ? [`${counts.get(s)} ${statusLabels[s].toLowerCase()}`] : []))
@@ -36,10 +36,10 @@ export function plural(n: number, one: string, many = `${one}s`): string {
 export interface CapabilityGroup {
 	index: string;
 	name: string;
-	requirements: (GenomicsEntry | undefined)[];
-	newRequirements: GenomicsEntry[];
-	differences: GenomicsEntry[];
-	overview?: GenomicsEntry;
+	requirements: (OmicsEntry | undefined)[];
+	newRequirements: OmicsEntry[];
+	differences: OmicsEntry[];
+	overview?: OmicsEntry;
 }
 
 export interface PillarGroup {

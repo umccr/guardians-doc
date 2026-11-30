@@ -1,10 +1,10 @@
 ---
-title: SATRE for Genomics
+title: SATRE for Omics
 ---
 
-import Entry from '../../../components/satre-genomics/Entry.astro';
-import SatreGenomicsSummary from '../../../components/satre-genomics/SatreGenomicsSummary.astro';
-import TypeBadge from '../../../components/satre-genomics/TypeBadge.astro';
+import Entry from '../../../components/satre-omics/Entry.astro';
+import SatreOmicsSummary from '../../../components/satre-omics/SatreOmicsSummary.astro';
+import TypeBadge from '../../../components/satre-omics/TypeBadge.astro';
 
 **v 0.2**
 
@@ -17,25 +17,31 @@ import TypeBadge from '../../../components/satre-genomics/TypeBadge.astro';
 
 ## About this page
 
-This page lists the places where a genomics TRE differs from [SATRE
+This page lists the places where an omics TRE differs from [SATRE
 v2.0.1](https://satre-specification.readthedocs.io/en/v2.0.1/). It should be read alongside
-[What makes a genomics TRE different](../../reports/genomics-tre/), which provides the broader
+[What makes an omics TRE different](../../reports/omics-tre/), which provides the broader
 context and explains the reasoning behind the main differences.
 
-Any SATRE requirement not listed here applies to genomics unchanged.
+Any SATRE requirement not listed here applies to omics unchanged.
+
+The page says omics for the field as a whole, and genomic where a point is specific, such as for BAM,
+CRAM and VCF files or reference genomes.
 
 Each entry has a **type**:
 
-- <TypeBadge type="change" /> alters the SATRE line for genomics, for example by raising its level or extending what it
+- <TypeBadge type="change" /> alters the SATRE line for omics, for example by raising its level or extending what it
   requires.
-- <TypeBadge type="new" /> is a genomics requirement that SATRE does not have. New requirements are numbered within the
-  SATRE capability they belong to, for example [`2.1.G1`](#2-1-g1). The G stands for genomics.
-- <TypeBadge type="note" /> keeps the SATRE line as it is and adds genomics context for anyone building or evaluating a
-  genomics TRE.
-- <TypeBadge type="feedback" /> is a concern with a SATRE line that is not specific to genomics. It is recorded here so
+- <TypeBadge type="new" /> is an omics requirement that SATRE does not have.
+- <TypeBadge type="note" /> keeps the SATRE line as it is and adds omics context for anyone building or evaluating an
+  omics TRE.
+- <TypeBadge type="feedback" /> is a concern with a SATRE line that is not specific to omics. It is recorded here so
   it can be raised with SATRE.
 - <TypeBadge type="unchanged" /> means the group reviewed the SATRE line, or a proposal about it, and left it as it is.
   These entries are listed under [Reviewed without change](#reviewed-without-change).
+
+Each entry is numbered after the SATRE requirement it is about. For example, [3.2.03](#3-2-03) is the group's change to
+SATRE's own requirement 3.2.03. A new requirement has no SATRE number, so it is numbered within the SATRE capability it
+belongs to, with an N for new. For example, [`3.1.N1`](#3-1-n1) is the first new requirement in capability 3.1.
 
 Each entry also has a **status**:
 
@@ -52,7 +58,7 @@ Each entry also has a **status**:
 Find an entry by its ID or title, or filter the list by topic, type and status. Select an entry to go to its full text
 further down this page.
 
-<SatreGenomicsSummary />
+<SatreOmicsSummary />
 
 ## General notes
 
@@ -76,8 +82,8 @@ These notes apply across SATRE rather than to one requirement.
 Researchers want as few barriers as possible. Data custodians want to keep risk as low as possible. This tension exists
 in every TRE, and [SATRE Principle 1
 (Usability)](https://satre-specification.readthedocs.io/en/v2.0.1/principles.html#principle-1-usability) describes the
-trade-off. It is sharper in genomics because genomic analysis needs more tools, more compute and more data movement than
-tabular analysis, so each control costs the researcher more. A genomics TRE should let the custodian choose how strict
+trade-off. It is sharper in omics because omics analysis needs more tools, more compute and more data movement than
+tabular analysis, so each control costs the researcher more. An omics TRE should let the custodian choose how strict
 the controls are for their data, and make that choice visible to researchers.
 
 <Entry
@@ -112,19 +118,23 @@ limits where a TRE can store and process it.
   statusText="The group agreed (Meeting #7) on some shared needs. However, this has not yet been applied to the list."
 />
 
-This page records what genomics needs from a TRE. Not every entry is unique to genomics. Medical imaging and AI research
+This page records what omics needs from a TRE. Not every entry is unique to omics. Medical imaging and AI research
 also work with very large datasets, shared reference data, GPUs and complex sets of tools. The difference matters when
 the group talks to TRE vendors and operators:
 
-- Vendors are likely to meet the needs that AI research has, such as GPUs and scalable compute, without the genomics
+- Vendors are likely to meet the needs that AI research has, such as GPUs and scalable compute, without the omics
   community asking. SATRE's own guidance for [2.1.16] gives machine learning as the reason for GPUs.
-- Vendors may miss the needs that only genomics has, unless this page specifies them.
+- Vendors may miss the needs that only omics has, unless this page specifies them.
 
-The group has not yet marked which entries are unique to genomics, and which are shared concerns that also occur in
+The group has not yet marked which entries are unique to omics, and which are shared concerns that also occur in
 other fields.
 
-Often differences are common across many points so the report [What makes a genomics TRE
-different](../../reports/genomics-tre/) groups the differences under themes.
+In Meeting #8, members suggested sharing two entries with AI researchers, who face the same questions:
+[3.1.13](#3-1-13) on data minimisation, and [3.3.07](#3-3-07) on outputs, such as trained models, that cannot be
+checked by hand.
+
+Often differences are common across many points so the report [What makes an omics TRE
+different](../../reports/omics-tre/) groups the differences under themes.
 
 <Entry
   id="general-roles"
@@ -147,10 +157,51 @@ ethics. The view was that the operator should not be given the job of judging th
 still set conditions that the TRE must be able to carry out, such as how long data may be held and when it must be
 deleted. SATRE [1.1.01] already requires the TRE to gather its legal, regulatory and ethical obligations.
 
+<Entry
+  id="general-identifiable"
+  title="Identifiable data and clinical use"
+  label="General"
+  level="3"
+  topic="Governance and consent"
+  type="note"
+  status="open"
+  statusText="Open (Meeting #8)."
+/>
+
+The group has mostly assumed that data is de-identified before it reaches a TRE. However, important cases remain where
+it is not:
+
+- **Clinical collaboration.** Clinicians who have seen a few similar cases, for example in cancer, want to work on them
+  together. They know the patients, and they want to help them clinically, so they do not want the data de-identified.
+- **Rare disease.** Two hospitals may want to match their cases. A team may also want to contact someone outside its
+  cohort about a finding that affects them.
+
+SATRE v2.0.1 does not require data to be de-identified. Its roles include the data subject, "people who are
+identifiable by data being used for research".
+
+Points from the discussion:
+
+- **Include support, not governance.** Similar to other topics on this page, the TRE should provide the capabilities,
+  and ethics and governance approvals decide how they are used (see [Operator and custodian roles](#general-roles)).
+- **Matching through the data owner.** A researcher who finds a similar case could contact the custodian of the other
+  cohort, so that the matching happens outside the TRE. The link is then to the data owner, not between participants.
+  Members noted that existing rare disease tools work roughly this way.
+- **Say which risk a control addresses.** Re-identification matters less when the people with access already know the
+  subjects, so each control should state which risk it is for.
+- **Legislation.** Legislation may prevent services from sharing variants between labs. A technical solution alone may
+  not be enough.
+- **Readiness.** A TRE may most be needed for identified data, and that organisations may not be ready yet for this.
+
 ### Scope
 
 [SATRE Pillar 5 (Federation)](https://satre-specification.readthedocs.io/en/v2.0.1/specification.html#federation) has
-not been assessed.
+not been assessed. Federation has been left aside for now because:
+
+- There is not yet a single omics TRE to federate. The group wants to understand what one TRE needs first.
+- The main concerns of federation are secure communication between sites, and disclosure risk across combined datasets.
+  Members did not expect omics to change these much, apart from scale.
+- UK work on federated TREs, such as DARE UK, is further ahead, including running several TREs as tenants on HPC. Work
+  here would repeat it, so the group would rather follow that work as it progresses.
 
 ## Pillar 1: Information Governance
 
@@ -165,8 +216,8 @@ not been assessed.
   statusText="Agreed (Meeting #5)."
 />
 
-Genomic data processing assessments should give extra weight to three risks. None of them is unique to genomics, but all
-are stronger there.
+Processing assessments for genomic data should give extra weight to three risks. None of them is unique to genomic
+data, but all are stronger there.
 
 - Re-identification risk does not fall over time, because a genome does not change and reference databases keep growing.
 - A participant's genome reveals information about biological relatives who did not consent.
@@ -184,7 +235,7 @@ are stronger there.
   statusText="Agreed (Meeting #5) as a strong note. The group judged it close to being a requirement of its own."
 />
 
-Consent in genomics often differs between participants. One dataset can hold participants whose consent allows different
+Consent in omics often differs between participants. One dataset can hold participants whose consent allows different
 uses. One participant's data can also be of interest to several studies, institutions and investigators. So the checks
 need to work per participant, not only per project. Choosing which participants a project may use is the job of cohort
 construction, which happens before data reaches the TRE.
@@ -199,7 +250,7 @@ construction, which happens before data reaches the TRE.
 />
 
 Here "project" means a TRE project, which is a time-limited period of access and analysis. It does not mean the dataset.
-Core genomic datasets exist before and after any TRE project, and their custodian holds them.
+Core omics datasets exist before and after any TRE project, and their custodian holds them.
 
 At the end of a TRE project, the end-of-project process must:
 
@@ -209,7 +260,7 @@ At the end of a TRE project, the end-of-project process must:
 
 Derived data worth keeping should leave through the normal egress process. With the original custodian's permission, it
 then becomes a new dataset. The group discussed that curated findings, such as variant classifications, may be worth
-keeping in the TRE as a shared resource. At genomics scale, keeping everything just in case is expensive, so someone
+keeping in the TRE as a shared resource. At omics scale, keeping everything just in case is expensive, so someone
 must own the retention decision.
 
 ### 1.7 Public Involvement and Engagement
@@ -223,7 +274,7 @@ must own the retention decision.
   statusText="Agreed (Meeting #5)."
 />
 
-This is not specific to genomics. The group's view is that whether project details are made public should be the data
+This is not specific to omics. The group's view is that whether project details are made public should be the data
 custodian's decision, not a mandatory TRE requirement. Some custodians cannot publish this information. Indigenous data
 is one example, and the UK context that SATRE comes from has no direct equivalent. The group proposes to raise this with
 SATRE as general feedback.
@@ -242,10 +293,10 @@ SATRE as general feedback.
 />
 
 - The clipboard rule protects against copying small amounts of identifying text, such as names in a spreadsheet.
-- For genomic data, the main risk is bulk exfiltration of large files, and the clipboard rule does not address it.
+- For omics data, the main risk is bulk exfiltration of large files, and the clipboard rule does not address it.
 - Platforms that run in a web browser, rather than a virtual desktop, find the rule hard to enforce.
 - Pasting code in is arguably a form of ingress rather than an egress risk, and should be considered differently.
-- A genomics TRE should base this control on its own threat analysis. See [3.1.05](#3-1-05) and [3.3.07](#3-3-07).
+- An omics TRE should base this control on its own threat analysis. See [3.1.05](#3-1-05) and [3.3.07](#3-3-07).
 
 <Entry
   id="2.1.10"
@@ -257,14 +308,14 @@ SATRE as general feedback.
   statusText="Agreed (Meeting #6). Whether 2.1.10 is the right place for this note is still open."
 />
 
-SATRE's examples, such as Python, R and IDEs, can be installed within a workspace. Some genomics software instead
+SATRE's examples, such as Python, R and IDEs, can be installed within a workspace. Some omics software instead
 changes the infrastructure that the TRE must provide:
 
 - **Workflow engines.** These create compute and pull containers.
 - **Distributed analytics.** These need a cluster, such as a Spark cluster for Hail.
 
-A researcher cannot reasonably set these up inside their workspace, so the TRE must plan for them. See [2.1.G1](#2-1-g1)
-and [2.1.G3](#2-1-g3). Ordinary command-line bioinformatics tools need no special treatment.
+A researcher cannot reasonably set these up inside their workspace, so the TRE must plan for them. See [2.1.N1](#2-1-n1)
+and [2.1.N3](#2-1-n3). Ordinary command-line bioinformatics tools need no special treatment.
 
 <Entry
   id="2.1.12"
@@ -276,8 +327,8 @@ and [2.1.G3](#2-1-g3). Ordinary command-line bioinformatics tools need no specia
   statusText="Open (Meeting #6). It was not decided between raising the level and adding a note; phrased as a change here."
 />
 
-Proposed: raise to **Recommended** for genomics TREs. Most Nextflow and WDL pipelines pull a container for each task. A
-lot of genomics software comes from GitHub, Bioconda and container registries such as BioContainers. Without access to
+Proposed: raise to **Recommended** for omics TREs. Most Nextflow and WDL pipelines pull a container for each task. A
+lot of omics software comes from GitHub, Bioconda and container registries such as BioContainers. Without access to
 these sources, or to internal mirrors of them, most pipelines cannot run. The custodian should decide how open this
 access is.
 
@@ -299,7 +350,7 @@ researching. On shared HPC, how segregation works depends on how the TRE is buil
 sign-off.
 
 <Entry
-  id="2.1.G1"
+  id="2.1.N1"
   capability="2.1"
   title="Dynamic compute"
   topic="Scalable compute"
@@ -308,7 +359,7 @@ sign-off.
   statusText="Open (Meeting #7). The need is clear and the direction of the wording was agreed, but the level was not settled; proposed as Mandatory."
 />
 
-**A genomics TRE must provide dynamic compute provisioning. Workflow engines must be able to create, use and destroy
+**An omics TRE must provide dynamic compute provisioning. Workflow engines must be able to create, use and destroy
 compute resources suited to each pipeline stage.**
 
 A single pipeline run can need a high-memory node for one step, GPUs for another, and hundreds of small nodes in
@@ -329,21 +380,21 @@ The group asked for the statement above to be reworded in three ways:
   reaches the next user, which is a step that can often be forgotten.
 
 SATRE [2.1.15] (Recommended) already covers HPC or scalable compute "if required by users", and its guidance mentions
-dynamically created compute nodes. So the level could instead be set by raising [2.1.15] to Mandatory for genomics TREs.
+dynamically created compute nodes. So the level could instead be set by raising [2.1.15] to Mandatory for omics TREs.
 The group did not agree whether this should be Mandatory or Recommended, and describing it clearly may be more
-beneficial for the kinds of genomic work that benefit from it.
+beneficial for the kinds of omics work that benefit from it.
 
 <Entry
-  id="2.1.G2"
+  id="2.1.N2"
   capability="2.1"
   title="Shared reference data"
   topic="Workflow management"
   type="new"
   status="open"
-  statusText="Open (Meeting #7). The group agreed that a genomics TRE must solve access to reference data, but not how; proposed as Mandatory."
+  statusText="Open (Meeting #7). The group agreed that an omics TRE must solve access to reference data, but not how; proposed as Mandatory."
 />
 
-**A genomics TRE must provide reference datasets, such as reference genomes, annotation databases and known-sites VCFs,
+**An omics TRE must provide reference datasets, such as reference genomes, annotation databases and known-sites VCFs,
 as shared read-only resources available to all projects.**
 
 Almost every analysis uses reference data such as GRCh38, gnomAD and ClinVar. This data is not about participants. It is
@@ -352,7 +403,7 @@ and versioned. Some reference data, such as COSMIC, comes with licence condition
 
 Outside a TRE, most pipelines download reference data on every run. A TRE blocks that by default (see
 [2.2.11](#2-2-11)), so the TRE must offer another way. This was discussed as potentially being a general infrastructure
-problem, not a TRE problem. However, a genomics TRE makes the problem unavoidable, so it's worth clarifying in the
+problem, not a TRE problem. However, an omics TRE makes the problem unavoidable, so it's worth clarifying in the
 requirements.
 
 The meeting did not choose between three ways to solve it:
@@ -381,7 +432,7 @@ aligning and calling a genome. Pipelines also often name an exact genome build a
 such as a VEP cache, may matter more than shared files.
 
 <Entry
-  id="2.1.G3"
+  id="2.1.N3"
   capability="2.1"
   title="Workflow engines"
   topic="Workflow management"
@@ -390,10 +441,10 @@ such as a VEP cache, may matter more than shared files.
   statusText="Open (Meeting #6), from the discussion of 2.1.10 and 2.1.11. Level and placement still to be agreed."
 />
 
-**A genomics TRE must provide a workflow engine, such as Nextflow, Cromwell for WDL, or a CWL runner, that runs
+**An omics TRE must provide a workflow engine, such as Nextflow, Cromwell for WDL, or a CWL runner, that runs
 containerised steps and records how each run was done. Projects must not each have to build and run their own.**
 
-The group agreed that workflow engines are how genomics work is done, not just reproducibility best practice. They were
+The group agreed that workflow engines are how omics work is done, not just reproducibility best practice. They were
 also clear that this must be stated somewhere. Keeping the engine current matters, because older engine versions cannot
 run newer community pipelines.
 
@@ -408,7 +459,7 @@ run newer community pipelines.
   statusText="Proposed."
 />
 
-Proposed: raise to **Mandatory** for genomics TREs. Workflow-driven compute is created and destroyed all the time, so
+Proposed: raise to **Mandatory** for omics TREs. Workflow-driven compute is created and destroyed all the time, so
 manual deployment does not scale. Custodians also need deployments they can inspect and audit, and
 infrastructure-as-code (for example Terraform) provides that.
 
@@ -421,7 +472,7 @@ infrastructure-as-code (for example Terraform) provides that.
   statusText="Proposed."
 />
 
-Genomics compute can sit idle for long periods, and then run pipelines for hours or days. What matters is that a running
+Omics compute can sit idle for long periods, and then run pipelines for hours or days. What matters is that a running
 job completes, rather than constant uptime. So understand provider guarantees in those terms. That includes how often
 spot or preemptible capacity is interrupted.
 
@@ -434,7 +485,7 @@ spot or preemptible capacity is interrupted.
   statusText="Proposed."
 />
 
-An availability statement for a genomics TRE should cover three things:
+An availability statement for an omics TRE should cover three things:
 
 - whether submitted pipelines run to completion;
 - whether datasets can be read when needed, including how long it takes to restore archived data;
@@ -463,7 +514,7 @@ of allowed outbound endpoints. Each exception should be approved and recorded. S
   statusText="Proposed."
 />
 
-Proposed: raise to **Mandatory** for genomics TREs. Compute, storage and network costs per pipeline run can be large and
+Proposed: raise to **Mandatory** for omics TREs. Compute, storage and network costs per pipeline run can be large and
 hard to predict. So the TRE must record usage per project, and per pipeline run where possible. See [4.4](#4-4).
 
 ### 2.3 Capacity Management
@@ -477,7 +528,7 @@ hard to predict. So the TRE must record usage per project, and per pipeline run 
   statusText="Proposed."
 />
 
-Genomics resource needs are hard to state in advance, because the shape of a run changes from stage to stage. So
+Omics resource needs are hard to state in advance, because the shape of a run changes from stage to stage. So
 describe resources as on-demand capacity, quotas and burst limits, and explain the cost model, rather than offering a
 fixed allocation. HPC schemes where groups apply months ahead for a fixed allocation suit this work poorly. Schemes that
 allow ad hoc use suit it better.
@@ -491,7 +542,7 @@ allow ad hoc use suit it better.
   statusText="Proposed."
 />
 
-In a cloud genomics TRE, allocation is dynamic. One researcher submitting 50 samples at once can start hundreds of
+In a cloud omics TRE, allocation is dynamic. One researcher submitting 50 samples at once can start hundreds of
 compute nodes. The allocation procedure must cope with bursts like this, and stop one project from starving the others.
 This is closer to cloud quota management than to fixed allocation.
 
@@ -504,8 +555,8 @@ This is closer to cloud quota management than to fixed allocation.
   statusText="Proposed."
 />
 
-SATRE's guidance already suggests restricting consumption per project in cloud TREs. For how this works in genomics, see
-[4.4.G1](#4-4-g1).
+SATRE's guidance already suggests restricting consumption per project in cloud TREs. For how this works in omics, see
+[4.4.N1](#4-4-n1).
 
 ### 2.6 Cyber Resilience
 
@@ -532,7 +583,7 @@ SATRE's guidance already asks whether sensitive input data should be backed up a
 ### 3.1 Data Lifecycle Management
 
 The group reviewed the proposals for [3.1.03] to [3.1.05] together. It agreed that they are notes about the size of the
-challenge, and that none of them asks a genomics TRE to do something radically different. Sites may differ in how much
+challenge, and that none of them asks an omics TRE to do something radically different. Sites may differ in how much
 of this they want, so the notes should not be too prescriptive.
 
 <Entry
@@ -566,7 +617,7 @@ rules for a dataset must be clear before it is ingressed, and whoever ingresses 
   statusText="Agreed as a note (Meeting #7)."
 />
 
-Genomics ingress works at a different scale:
+Omics ingress works at a different scale:
 
 - single objects of hundreds of gigabytes;
 - datasets of many small objects;
@@ -591,10 +642,10 @@ The GUARDIANS [Data Copying](../data-copying/) requirements describe a service t
   statusText="Agreed as a note (Meeting #7)."
 />
 
-Genomics makes egress harder in three ways:
+Omics makes egress harder in three ways:
 
 - Nobody can review binary formats such as BAM and CRAM by eye.
-- At genomics scale, egress can cost a lot.
+- At omics scale, egress can cost a lot.
 - Some access is through APIs such as htsget rather than file downloads, so the egress process must also cover streaming
   and query access.
 
@@ -606,7 +657,7 @@ guidance](https://community.ukbiobank.ac.uk/hc/en-gb/articles/31972311370013-Gui
 
 The following comments have not been discussed yet:
 
-- Should egress have a new genomics requirement that names file types and file sizes?
+- Should egress have a new omics requirement that names file types and file sizes?
 - Should [3.1.07], which lets egress need approval from someone outside the project, be raised from Optional to
   Recommended?
 
@@ -643,22 +694,35 @@ The following points were considered:
 - **Volume makes the end of a project hard.** A project may hold 100 terabytes of derived data with nowhere to send it.
   Researchers may then ask to extend the project, to avoid deciding where the data goes.
 
-SATRE already requires a deletion policy. The open question for genomics is what tools a TRE needs to carry one out.
+SATRE already requires a deletion policy. The open question for omics is what tools a TRE needs to carry one out.
 
 <Entry
   id="3.1.13"
   title="Data minimisation"
   topic="Storage and data lifecycle"
   type="note"
-  status="proposed"
-  statusText="Proposed."
+  status="open"
+  statusText="Open (Meeting #8). The group preferred wording about mechanisms that support minimisation, rather than a mandate."
 />
 
-Do not copy large genomic datasets into each project. Instead, give several projects read-only access to a single copy,
-use API access (see [3.1.G2](#3-1-g2)), or use copy-on-write storage. This keeps both risk and storage cost down.
+The TRE should provide ways to keep the data in a project to what the project needs, rather than copying whole omics
+datasets into each one. For example, it can give several projects read-only access to a single copy, use API access
+that fetches only the genomic regions or samples needed (see [3.1.N2](#3-1-n2)), use copy-on-write storage, or build a
+project's input from a subset of a cohort. This keeps both risk and storage cost down.
+
+The following has been considered:
+
+- **Mechanisms, not policy.** How far to minimise is for the data custodian and the project's approvals to decide, not
+  the TRE (see [Operator and custodian roles](#general-roles)). Some projects may rightly use whole genomes, for example
+  where participants consented to that. The requirement should ask the TRE to support minimisation, not require every
+  project to minimise.
+- **Subsets of cohorts are likely to become routine.** Consent increasingly varies between participants and operators
+  or data holders may be asked to provide subsets of data. See also [3.2.03](#3-2-03).
+- **AI research may push back.** Part of the value of an AI model is that it finds connections nobody knew to look for,
+  so researchers training models may want all of the data.
 
 <Entry
-  id="3.1.G1"
+  id="3.1.N1"
   capability="3.1"
   title="Ingress from archive storage"
   topic="Storage and data lifecycle"
@@ -670,11 +734,11 @@ use API access (see [3.1.G2](#3-1-g2)), or use copy-on-write storage. This keeps
 **The TRE must support ingress of data from archive storage tiers, such as AWS Glacier or tape, with control over how
 fast data is restored and visibility of what the restore costs.**
 
-Genomic objects often sit in archive storage because of their size and how rarely they are read. Restores take hours to
+Omics objects often sit in archive storage because of their size and how rarely they are read. Restores take hours to
 days, and faster restores cost more. See `DCREQ‑6` and `DCREQ‑7` in [Data Copying](../data-copying/).
 
 <Entry
-  id="3.1.G2"
+  id="3.1.N2"
   capability="3.1"
   title="API access to genomic data"
   topic="Storage and data lifecycle"
@@ -698,11 +762,11 @@ supports [3.1.13](#3-1-13) and avoids copying hundreds of terabytes into each wo
   heading="Least access"
   topic="Governance and consent"
   type="change"
-  status="proposed"
-  statusText="Proposed."
+  status="open"
+  statusText="Open (Meeting #8). Discussed with 3.1.13."
 />
 
-Proposed: for genomics, the access model must support three things:
+Proposed: for omics, the access model must support three things:
 
 - **Restrictions by data type.** A project may be approved to see variants but not raw reads for the same participants.
 - **Restrictions by participant subset.** Consent varies between participants.
@@ -711,6 +775,10 @@ Proposed: for genomics, the access model must support three things:
 The group decided in Meeting #5 that consent withdrawal belongs to cohort construction, not the TRE (see [rejected
 proposals](#rejected-proposals)). The same reasoning may apply to participant subsets.
 
+In Meeting #8, members expected restrictions by participant subset to become more common as consent varies within
+cohorts (see [3.1.13](#3-1-13)). They did not want the requirements to set governance policy, though. The TRE should
+support these restrictions, and the custodian decides when to use them.
+
 ### 3.3 Output Management
 
 <Entry
@@ -718,16 +786,23 @@ proposals](#rejected-proposals)). The same reasoning may apply to participant su
   title="Classifying outputs"
   topic="Egress and output checking"
   type="note"
-  status="proposed"
-  statusText="Proposed."
+  status="open"
+  statusText="Open (Meeting #8). Members raised rare disease and ancestry markers."
 />
 
-Output classification needs genomics-specific rules:
+Output classification needs omics-specific rules:
 
 - Allele frequencies aggregated over many people are usually safe.
 - Individual-level variant calls are sensitive.
 - A single germline variant can reveal ancestry or family relationships.
 - Summary statistics from small groups can be disclosive.
+- In rare disease, a finding may depend on a single person. Even a group of five can be enough to identify a family.
+- Markers that clearly show a person's ancestry add to the risk of re-identification.
+
+Custodians may accept some outputs and not others. For example, a statement that a de-identified participant has
+diabetes may be fine to release, when a whole BAM file is not. In Meeting #8, members wanted a shared way to describe
+these levels of disclosure, and suggested drawing on the language that the GA4GH policy work has begun to use for
+describing data. See also [Identifiable data and clinical use](#general-identifiable).
 
 <Entry
   id="3.3.06"
@@ -753,16 +828,19 @@ outputs](https://dnanexus.gitbook.io/ofh/airlock/safe-outputs-data-guidelines-fo
   heading="Outputs that cannot be checked manually"
   topic="Egress and output checking"
   type="note"
-  status="proposed"
-  statusText="Proposed."
+  status="open"
+  statusText="Open (Meeting #8)."
 />
 
 Nobody can meaningfully inspect BAM, CRAM or VCF files by hand, and even derived outputs can contain individual-level
-genomic data. The policy should state which genomic output types are safe by design and which are sensitive by default.
+genomic data. The policy should state which omics output types are safe by design and which are sensitive by default.
 Safe by design includes figures, and aggregates above agreed thresholds. Sensitive by default includes individual
 variant calls and alignments. SATRE's guidance already names "very large numeric files" as hard to check. For example,
 Our Future Health does not currently allow VCF files to be exported ([export
 rules](https://dnanexus.gitbook.io/ofh/airlock/exporting-files-from-a-restricted-project)).
+
+SATRE's guidance for this requirement already names trained machine learning models as outputs that cannot be checked
+by hand, because a model may have memorised sensitive records. Models trained on omics data have the same problem.
 
 <Entry
   id="3.3.08"
@@ -789,7 +867,7 @@ unlikely to be appropriate. So a person should still review the outputs.
 />
 
 GA4GH Beacon and similar APIs answer the question "is there data that matches these criteria?" without exposing records.
-Answers can be graded: yes or no, a count, or more detail. A genomics catalogue should describe sample counts, data
+Answers can be graded: yes or no, a count, or more detail. An omics catalogue should describe sample counts, data
 types (WGS, WES, RNA-seq), consent scope and access conditions.
 
 ## Pillar 4: Supporting Capabilities
@@ -803,16 +881,16 @@ types (WGS, WES, RNA-seq), consent scope and access conditions.
   topic="Financial and cost management"
   type="note"
   status="agreed"
-  statusText="Agreed (Meetings #5 and #7). Genomics cost management can be quite different from other TREs."
+  statusText="Agreed (Meetings #5 and #7). Omics cost management can be quite different from other TREs."
 />
 
-In most TREs, a project rents a desktop for a known period, and an invoice covers it. Genomics projects use compute in
+In most TREs, a project rents a desktop for a known period, and an invoice covers it. Omics projects use compute in
 bursts, and can spend thousands or tens of thousands of dollars in days. Different organisations may also pay for
 different parts: the custodian for storage, and the project for compute.
 
 The group confirmed that the main subject is cost transparency: an estimate before a job starts, and the actual cost
 afterwards. Enforcing limits comes second, and is harder to build. The group also noted that cost tracking is not unique
-to genomics, because AI workloads are expensive too.
+to omics, because AI workloads are expensive too.
 
 <Entry
   id="4.4.01"
@@ -824,7 +902,7 @@ to genomics, because AI workloads are expensive too.
   statusText="Agreed in principle (Meeting #5)."
 />
 
-In addition, a genomics TRE must give:
+In addition, an omics TRE must give:
 
 - cost estimates, or estimating guidance, before a pipeline runs;
 - near real-time cost monitoring while it runs.
@@ -854,7 +932,7 @@ data custodian, or the researcher as well.
   statusText="Proposed."
 />
 
-The main cost levers in genomics are:
+The main cost levers in omics are:
 
 - spot or preemptible capacity for stages that can restart;
 - automatic shutdown of idle resources;
@@ -866,7 +944,7 @@ Let researchers trade time for cost where their work can tolerate restarts (see 
 Copying](../data-copying/)).
 
 <Entry
-  id="4.4.G1"
+  id="4.4.N1"
   capability="4.4"
   title="Budget limits"
   topic="Financial and cost management"
@@ -885,7 +963,7 @@ could lose everything after a day and a half. There may be some flexibility to t
 finish, and then charged for the extra difference.
 
 The group agreed that this feature was useful, but not every TRE needs it, which means that it may be a burden as a
-Mandatory line. This requirement is also not specific to genomics, and cloud providers often do not make budget
+Mandatory line. This requirement is also not specific to omics, and cloud providers often do not make budget
 enforcement easy to automate.
 
 The group agreed that some limit is important, because a misconfigured workflow can use up a large share of a cluster or
@@ -898,7 +976,7 @@ a budget within hours. Platforms differ here:
   limits](https://documentation.dnanexus.com/admin/billing-and-account-management)).
 
 <Entry
-  id="4.4.G2"
+  id="4.4.N2"
   capability="4.4"
   title="Payment models"
   topic="Financial and cost management"
@@ -914,7 +992,7 @@ a budget within hours. Platforms differ here:
 - invoicing and cost recovery, including subsidised use.
 
 <Entry
-  id="4.4.G3"
+  id="4.4.N3"
   capability="4.4"
   title="Who pays for what"
   topic="Financial and cost management"
