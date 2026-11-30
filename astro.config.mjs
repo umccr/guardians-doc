@@ -116,6 +116,7 @@ export default defineConfig({
                 "reports/sustainability/sustainability-report",
                 "reports/seqera-ux-report",
                 "reports/genomics-tre",
+                "reports/legal-landscape"
             ],
             },
         ],
