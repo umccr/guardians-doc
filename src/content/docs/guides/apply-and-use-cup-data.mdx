@@ -37,9 +37,11 @@ Data can be requested by anyone with a login at an Australian education or resea
 
 The system that ties together all the institute logins is called AAF (Australian Access Federation).
 
+Go to REMS at [rems.genomic-cancer-medicine.org](https://rems.genomic-cancer-medicine.org) and select **Login via AAF**.
+
 <figure>
     <Image
-    src={remsLogin} alt=""
+    src={remsLogin} alt="The CCGCM REMS home page with a Login via AAF button"
     />
 </figure>
 
@@ -51,7 +53,7 @@ Pick your institution from the list.
 
 <figure>
     <Image
-    src={remsLoginChoose} alt=""
+    src={remsLoginChoose} alt="The AAF page for choosing your organisation, with a search box and a list of Australian institutions"
     />
 </figure>
 
@@ -59,11 +61,11 @@ Pick your institution from the list.
 
 <BigNumber content={3} />
 
-You will be redirected to the login page for your institution. Login normally.
+You will be redirected to the login page for your institution. Log in normally.
 
 <figure>
     <Image
-    src={remsLoginMelb} alt=""
+    src={remsLoginMelb} alt="The University of Melbourne sign-in page asking for a username"
     />
 </figure>
 
@@ -73,7 +75,7 @@ You will be redirected to the login page for your institution. Login normally.
 
 <figure>
     <Image
-    src={remsPick} alt=""
+    src={remsPick} alt="The REMS catalogue listing the CUP (Cancer of Unknown Primary) dataset with an Apply button"
     />
 </figure>
 
@@ -83,7 +85,7 @@ You will be redirected to the login page for your institution. Login normally.
 
 <figure>
     <Image
-    src={remsApply} alt=""
+    src={remsApply} alt="The REMS application for the CUP dataset, showing its state, applicants, resources, terms of use and the application form"
     />
 </figure>
 
@@ -167,7 +169,7 @@ s3         01M71YX7FFKPV21ZCK3836YESJ  -                  s3://unimelb-ceph/cup/
 
 <BigNumber content={7} />
 
-The researcher receives an email telling them the data is available and where to login. They
+The researcher receives an email telling them the data is available and where to log in. They
 will be using Jupyter notebook in a Studio in Seqera.
 
 We note that the dataset is available direct via S3 (using any standard AWS client tools) without
@@ -179,13 +181,13 @@ The researcher starts by loading *all* the accompanying patient records in FHIR.
 
 <figure>
     <Image
-    src={seqera1} alt=""
+    src={seqera1} alt="A Jupyter notebook cell loading the FHIR bundles from the S3 cache bucket, reporting 100 bundles and no errors"
     />
 </figure>
 
 <figure>
     <Image
-    src={seqera3} alt=""
+    src={seqera3} alt="A notebook table listing the study ID of each patient"
     />
 </figure>
 
@@ -194,7 +196,7 @@ to process the data. Here the data is transformed into a Pandas dataframe.
 
 <figure>
     <Image
-    src={seqera4} alt=""
+    src={seqera4} alt="A notebook filtering the FHIR conditions by the SNOMED code for CUP and showing each patient's age at onset"
     />
 </figure>
 
@@ -204,7 +206,7 @@ Australia (at this point they are just showing off).
 
 <figure>
     <Image
-    src={seqera5} alt=""
+    src={seqera5} alt="A notebook listing the chemotherapy ingredients given to each patient, then the matching branded products from the Australian Medicines Terminology"
     />
 </figure>
 
@@ -213,6 +215,6 @@ inputs into Seqera workflows or processed directly in the notebook.
 
 <figure>
     <Image
-    src={seqera6} alt=""
+    src={seqera6} alt="A notebook table with one row per tumour sample, giving its biopsy site and the S3 paths of its VCF files"
     />
 </figure>

@@ -33,7 +33,7 @@ aai-aaf-python/
 
 ## AAF Service Registration
 
-refer [using-aaf-with-oidc](../../src/content/docs/guides/using-aaf-with-oidc.mdx)
+See the [Using AAF with OIDC](https://guardians.ccgcm.dev/guides/using-aaf-with-oidc/) guide.
 
 ## Local Configuration
 
@@ -132,6 +132,7 @@ Important notes:
 
 - Keep `.env` local and uncommitted.
 - Do not put `AAF_CLIENT_SECRET` or AAF tokens in frontend code.
+- See [aaf_oidc_auth_session_best_practices.md](aaf_oidc_auth_session_best_practices.md) for more detailed authentication and session guidance.
 - This demo keeps `SESSION_COOKIE_SECURE=False` for local HTTP testing only.
 - For production, use HTTPS, set secure cookies, and store secrets in a managed secret store such as AWS Secrets Manager, SSM Parameter Store, or Azure Key Vault.
 

@@ -34,6 +34,8 @@ Each entry has a **type**:
   genomics TRE.
 - <TypeBadge type="feedback" /> is a concern with a SATRE line that is not specific to genomics. It is recorded here so
   it can be raised with SATRE.
+- <TypeBadge type="unchanged" /> means the group reviewed the SATRE line, or a proposal about it, and left it as it is.
+  These entries are listed under [Reviewed without change](#reviewed-without-change).
 
 Each entry also has a **status**:
 
@@ -107,7 +109,7 @@ limits where a TRE can store and process it.
   topic="General"
   type="note"
   status="agreed"
-  statusText="The group agreed (Meeting #7) on some shared needs, however this has not been applied yet to the list."
+  statusText="The group agreed (Meeting #7) on some shared needs. However, this has not yet been applied to the list."
 />
 
 This page records what genomics needs from a TRE. Not every entry is unique to genomics. Medical imaging and AI research
@@ -239,8 +241,6 @@ SATRE as general feedback.
   statusText="Open (Meeting #6). This was flagged for a threat analysis."
 />
 
-Draft note:
-
 - The clipboard rule protects against copying small amounts of identifying text, such as names in a spreadsheet.
 - For genomic data, the main risk is bulk exfiltration of large files, and the clipboard rule does not address it.
 - Platforms that run in a web browser, rather than a virtual desktop, find the rule hard to enforce.
@@ -352,7 +352,7 @@ and versioned. Some reference data, such as COSMIC, comes with licence condition
 
 Outside a TRE, most pipelines download reference data on every run. A TRE blocks that by default (see
 [2.2.11](#2-2-11)), so the TRE must offer another way. This was discussed as potentially being a general infrastructure
-problem, not a TRE problem, however a genomics TRE makes the problem unavoidable, so it's worth clarifying in the
+problem, not a TRE problem. However, a genomics TRE makes the problem unavoidable, so it's worth clarifying in the
 requirements.
 
 The meeting did not choose between three ways to solve it:
@@ -841,7 +841,7 @@ whether something stronger, such as a credit or token system, is needed.
   statusText="Open (Meeting #5)."
 />
 
-Proposed: raise to **Mandatory** (not yet discussed). Track costs per project, and per pipeline run where possible, so
+Proposed: raise to **Mandatory**. Track costs per project, and per pipeline run where possible, so
 researchers can see which workflows are expensive. Who controls the tracking is an open question: the TRE operator, the
 data custodian, or the researcher as well.
 

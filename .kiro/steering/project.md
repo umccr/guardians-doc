@@ -13,19 +13,20 @@ bun run preview    # Preview production build locally
 
 ## Architecture
 
-This is an **Astro + Starlight** documentation site for UMCCR GUARDIANS.
-It deploys to GitHub Pages at `https://umccr.github.io/guardians-doc`.
+This is an **Astro + Starlight** documentation site for CCGCM GUARDIANS.
+It deploys to GitHub Pages at the custom domain `https://guardians.ccgcm.dev` (no `base` path).
 
 ### Content
 
 All documentation lives in `src/content/docs/` as `.md` or `.mdx` files. The sidebar is manually defined in `astro.config.mjs` with explicit item paths. Content is organized into these directories:
-- `genomic-data-nodes/` — Architecture and work packages
-- `technology/` — Technology-specific pages (AAF, Seqera, Globus, etc.)
+- `stories/` — User stories that motivate the work
+- `requirements/` — Requirement specs, roles and glossary
+- `solution-architecture/` — arc42-style architecture pages and detailed designs
+- `technology/` — Technology-specific pages (copyrite, htsget-rs, Globus, AAF, etc.)
 - `guides/` — How-to guides
-- `requirements/` — Requirement specs
-- `other-work/` — Additional work items
+- `reports/` — Reports (costing, sustainability, Seqera UX, genomics TRE)
 
-Routes are derived directly from filenames.
+Routes are derived from file paths, unless a page sets `slug:` in its frontmatter (e.g. `requirements/0-overview.mdx` → `requirements/overview`).
 
 ### Diagramming
 
@@ -34,11 +35,12 @@ Two diagramming systems are in use:
 1. **draw.io SVGs** — Stored in `public/diagrams/` as `.drawio.svg` files (SVGs with embedded mxfile XML).
   The `DrawioDiagram` component (`src/components/DrawioDiagram.astro`) renders them
   with **build-time layer filtering** — no client JS. Use `showLayers` or `hideLayers` props
-  to control which draw.io layers are visible. `ArchitectureFloat.astro` is a convenience wrapper
-  for the main `guardians-overall.drawio.svg` diagram.
+  to control which draw.io layers are visible (layer names must match exactly). `ArchitectureFloat.astro`
+  is a convenience wrapper for the main `guardians-overall.drawio.svg` diagram.
 
-2. **D2 diagrams** — Via the `astro-d2` integration. D2 code blocks in `.mdx` files are rendered to SVGs at
-  build time (output cached in `public/d2/`).
+2. **LikeC4 diagrams** — The C4 model lives in `not-for-publishing/architecture/*.likec4` and is rendered
+  at build time by the LikeC4 Vite plugin. Embed a view with `<LikeC4Diagram viewId="..." />`
+  (see the README for details).
 
 ### Styling
 
@@ -48,9 +50,11 @@ Tailwind CSS v4 is used via `@tailwindcss/vite`. Starlight-Tailwind integration 
 
 ### Key integration details
 
-- `astro.config.mjs` — Starlight config, sidebar structure, d2 integration, Tailwind vite plugin
+- `astro.config.mjs` — Starlight config, sidebar structure, Tailwind and LikeC4 Vite plugins
 - `src/content.config.ts` — Starlight docs collection schema (standard, no customization)
-- `not-for-publishing/` — Design assets (Affinity Designer files, SVGs) not included in the built site
+- `scripts/costing-data-sharing/` — Calculator that generates the costing report's tables and plots (see the README)
+- `not-for-publishing/` — Drafts and notes not published as pages. Exception: the LikeC4 model in
+  `not-for-publishing/architecture/` is rendered into the site's diagrams.
 
 ### Sample projects
 

@@ -34,7 +34,7 @@ For production:
 - Add CSRF protection for state-changing endpoints.
 - Store secrets in a managed secret store.
 - Bundle frontend dependencies or pin CDN assets with integrity controls.
-- If frontend and API are split across origins later, add explicit CORS and switch API calls back to `credentials: "include"`.
+- If frontend and API are split across origins later, add explicit CORS and switch API calls to `credentials: "include"`.
 
 ## Local Demo Flow
 

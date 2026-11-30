@@ -36,7 +36,7 @@ Use this guide when the frontend should initiate login, but the backend is the o
 that holds the AAF client secret, exchanges the authorization code, creates
 the application session, and returns only local session state to the browser.
 
-This guide uses the [Flask example](https://github.com/umccr/guardians-doc/tree/main/example-projects/aai-aaf-python) using Python, for its code and deployment instructions. A companion
+This guide uses the Python [Flask example](https://github.com/umccr/guardians-doc/tree/main/example-projects/aai-aaf-python) for its code and deployment instructions. A companion
 [Express example](https://github.com/umccr/guardians-doc/tree/main/example-projects/aai-aaf-ts)
 implements the same OIDC flow and route contract using Bun and TypeScript.
 
@@ -187,8 +187,8 @@ Do not put the client secret in frontend JavaScript.
     alt="Completed AAF service registration form for a localhost OIDC demo app."
   />
   <figcaption>
-    The Flask backend serves both the frontend HTML and the API on the same
-    port.
+    The completed registration form. Both URLs use port 5000 because the Flask
+    backend serves both the frontend HTML and the API on the same port.
   </figcaption>
 </figure>
 
@@ -249,7 +249,7 @@ If **Selected Scopes** is empty, Federation Manager uses all scopes from the inc
   />
   <figcaption>
     This screenshot shows the initial empty state, which uses the default
-    behavior. Add an explicit subset containing only the scopes the application
+    behaviour. Add an explicit subset containing only the scopes the application
     needs.
   </figcaption>
 </figure>
@@ -289,7 +289,7 @@ dependencies = [
 ]
 ```
 
-Create local configuration:
+From a clone of the [guardians-doc repository](https://github.com/umccr/guardians-doc), create local configuration:
 
 ```bash
 cd example-projects/aai-aaf-python
@@ -364,7 +364,7 @@ def auth_callback():
 
 The runnable Flask and Express examples also expose `raw_claims` so developers
 can inspect the AAF response during local testing. This is development-only
-behavior. Remove `raw_claims` before production and retain only the claims the
+behaviour. Remove `raw_claims` before production and retain only the claims the
 application needs.
 
 Run the backend:
@@ -470,7 +470,7 @@ AAF_DISCOVERY_URL=https://central.aaf.edu.au/.well-known/openid-configuration
 AAF_REDIRECT_URI=https://app.example.org/auth/callback
 ```
 
-If you later separate the frontend to its own CDN origin (for example S3 + CloudFront at `https://app.example.org` with the API at `https://api.example.org`), that becomes a cross-origin deployment. You will need to add `flask-cors` back, configure `CORS(app, origins=["https://app.example.org"], supports_credentials=True)`, and switch fetch calls back to `credentials: "include"`. Register the public frontend URL in AAF as the service URL and update `AAF_REDIRECT_URI` to the API callback.
+If you later separate the frontend to its own CDN origin (for example S3 + CloudFront at `https://app.example.org` with the API at `https://api.example.org`), that becomes a cross-origin deployment. You will need to add `flask-cors`, configure `CORS(app, origins=["https://app.example.org"], supports_credentials=True)`, and switch fetch calls to `credentials: "include"`. Register the public frontend URL in AAF as the service URL and update `AAF_REDIRECT_URI` to the API callback.
 
 ### Backend Deployment Notes
 
@@ -486,7 +486,7 @@ AAF_DISCOVERY_URL
 AAF_REDIRECT_URI
 ```
 
-Use AWS Secrets Manager or SSM Parameter Store for `AAF_CLIENT_SECRET` and `FLASK_SECRET_KEY`. Build from `pyproject.toml`; once dependency versions are final, commit and deploy with `uv.lock`.
+Use AWS Secrets Manager or SSM Parameter Store for `AAF_CLIENT_SECRET` and `FLASK_SECRET_KEY`. Build from `pyproject.toml` and deploy with the committed `uv.lock`.
 
 For Google Cloud, the equivalent options are Cloud Run, App Engine, or GKE with secrets stored in Secret Manager.
 

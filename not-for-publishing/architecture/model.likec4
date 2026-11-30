@@ -83,7 +83,7 @@ model {
     }
 
     htsget = container 'htsget' {
-      description 'Streams authorised slices of genomic data.'
+      description 'Serves authorised slices of genomic data.'
       technology 'Rust'
       style {
               shape component
@@ -129,8 +129,8 @@ model {
   infoAssetOwnerStore -[data]-> gdn.copy 'source datasets'
   infoAssetOwnerStore -[plannedData]-> globus 'source datasets'
 
-  rems -[control]-> aaf 'provides login support'
-  seqera -[control]-> aaf 'provides login support'
+  rems -[control]-> aaf 'uses for login'
+  seqera -[control]-> aaf 'uses for login'
 
   globus -[plannedData]-> gdn.cache 'caches datasets to'
 

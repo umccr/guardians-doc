@@ -53,6 +53,8 @@ Register the AAF client with this exact redirect URI:
 http://localhost:5000/auth/callback
 ```
 
+Select both **Secret** and **PKCE** as the authentication methods when you register the service. This app authenticates to AAF with the client secret and also sends a PKCE (S256) code challenge. The [Using AAF with OIDC](https://guardians.ccgcm.dev/guides/using-aaf-with-oidc/) guide covers the full registration steps.
+
 This project uses Bun `1.3.14` as its runtime, package manager, and test runner. If Bun is not installed yet, follow the official [Bun installation guide](https://bun.com/docs/installation).
 
 Install dependencies:
@@ -82,7 +84,7 @@ SESSION_COOKIE_SECURE=false
 TRUST_PROXY=false
 ```
 
-The app accepts the same `AAF_DISCOVERY_URL` shape used by the Python sample and normalizes it to the issuer URL before calling `openid-client` discovery.
+The app accepts the same `AAF_DISCOVERY_URL` shape used by the Python sample and normalises it to the issuer URL before calling `openid-client` discovery.
 
 Use the AAF test discovery URL first if the client was created in the test environment.
 

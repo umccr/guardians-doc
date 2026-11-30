@@ -17,7 +17,9 @@ Every build, and the dev server, downloads the specification, so they need acces
 1. Compare the two releases on GitHub, at `https://github.com/sa-tre/satre-specification/compare/v2.0.1...<new tag>`,
    and check whether any requirement that an entry on the SATRE for Genomics page is about has changed or moved.
 2. Change `SATRE_VERSION` in `satre.ts`.
-3. Run `bun run build`.
+3. Update the `v2.0.1` links and mentions in `src/content/docs/requirements/satre-genomics.mdx` and
+   `src/content/docs/reports/genomics-tre.mdx` by hand. They are hard-coded, so `SATRE_VERSION` does not change them.
+4. Run `bun run build`.
 
 ## The genomics entries
 

@@ -9,22 +9,22 @@ import { Badge } from '@astrojs/starlight/components';
 import ArchitectureFloat from '../../../components/ArchitectureFloat.astro';
 
 <article className="prose dark:prose-invert">
-    <ArchitectureFloat showLayers={["Base", "CLOUD-NATIVE"]} />
+    <ArchitectureFloat showLayers={["DATA-SHARING"]} />
     <Badge text="Production" size="large" variant="success" />
     <LinkCard className="w-1/2" title="GitHub" href="https://github.com/umccr/htsget-rs" />
 
     <p>
         A server implementation of the [htsget protocol](https://samtools.github.io/hts-specs/htsget.html)
         for bioinformatics, written in Rust. It lets clients fetch specific regions of large genomics
-        files over HTTP, reads (BAM and CRAM) and variants (VCF and BCF) without having to download the whole
+        files over HTTP, for both reads (BAM and CRAM) and variants (VCF and BCF), without having to download the whole
         file. This directly supports our requirement to make
         large controlled datasets available to researchers
         rather than copying terabytes into every research space.
     </p>
     <p>
         It works through the htsget "ticket" mechanism. A client asks for a region of a file, and the
-        server responds with an array of URL tickets that point at byte ranges of the underlying data.
-        The client fetches those tickets and concatenates them to reconstruct the data. `htsget-rs` aims to
+        server responds with a ticket containing an array of URLs that point at byte ranges of the underlying data.
+        The client fetches those URLs and concatenates the responses to reconstruct the data. `htsget-rs` aims to
         return byte ranges that are as small as possible.
     </p>
     <p>
@@ -35,12 +35,12 @@ import ArchitectureFloat from '../../../components/ArchitectureFloat.astro';
             across accounts and organisations.</li>
             <li>Storage is interchangeable. Data can come from the local filesystem, from
             [AWS S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
-            (returning pre-signed URLs as tickets), or from a remote HTTP server.</li>
+            (returning pre-signed URLs in tickets), or from a remote HTTP server.</li>
             <li>It is configured with environment variables or a TOML config file, where `locations`
             map request ids onto `file://`, `s3://` or `https://` sources, with optional prefixes for
             serving multiple datasets.</li>
             <li>Because it sits between the caller and the data, it can enforce its own fine-grained,
-            role-aware authorisation, slicing data to the genomic regions a caller's consent permits rather than being
+            role-aware authorisation, slicing data to the genomic regions a caller is permitted to access rather than being
             limited to AWS IAM.</li>
         </ul>
     </p>

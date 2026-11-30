@@ -11,7 +11,7 @@ import CostPieCharts from '../../../../components/costing-data-sharing/CostPieCh
 
 Felipe Jiménez-Ibarra
 
-## Document History
+## Document history
 
 | Version | Date     | Who | Change Summary                                    |
 | ------- | -------- | --- | ------------------------------------------------- |
@@ -55,7 +55,7 @@ A cross-organisation platform has these characteristics:
 - Complex access control: you must manage multiple external login systems and establish trust relationships with partners.
 - Distributed data management: data may be replicated across multiple locations to meet compliance requirements or serve geographically distant partners.
 - Stringent governance: audit trails, access logs, and compliance requirements are often dictated by external agreements or regulations.
-- Need for higher availability: external sharing is often asynchronous, so you have less control over when data is accessed and transfers are completed. Some data and sharing infrastructure (e.g. a Globus endpoint or staging data in a hot S3 bucket) may therefore need to remain available and the ability to scale down them is limited.
+- Need for higher availability: external sharing is often asynchronous, so you have less control over when data is accessed and transfers are completed. Some data and sharing infrastructure (e.g. a Globus endpoint or staging data in a hot S3 bucket) may therefore need to remain available and cannot easily be scaled down.
 - Multi-stakeholder coordination: decisions about data retention, access, and sharing involve multiple organisations with different needs.
 
 Because a cross-organisation platform must serve external partners reliably and meet stricter governance standards, it requires more infrastructure, more careful management, and more operational overhead.
@@ -65,7 +65,7 @@ Because a cross-organisation platform must serve external partners reliably and 
 ---
 ## Three main cost dimensions
 
-We identify three main components that contribute to the cost of a sharing platform. **Standing costs** are the baseline expenses of keeping your platform ready: networking, security, monitoring, and the core infrastructure that runs whether or not anyone is using it. **Storage costs** cover the month-to-month expense of keeping data accessible. **Data movement costs** arise when data is transferred between users, locations, or external partners. Unlike many HPC and on-premises environments, cloud providers may charge for data transfers in certain circumstances.
+We identify three main components that contribute to the cost of a sharing platform. **Standing costs** are the baseline expenses of keeping your platform ready: networking, security, monitoring, and the core infrastructure that runs whether or not anyone is using it. **Storage costs** cover the month-to-month expense of keeping data accessible. **Data movement costs** arise when data is transferred between users, locations, or external partners. Unlike many high-performance computing (HPC) and on-premises environments, cloud providers may charge for data transfers in certain circumstances.
 
 These estimates do not include staffing costs. Operating and supporting a platform—including administration, user support, security, governance, and partner coordination—can be a significant expense that grows with the platform. This report focuses on cloud infrastructure and related services.
 
@@ -200,18 +200,17 @@ We can break down each cost dimension into its sub-components to see in more det
 
 **Standing costs** are made up of five building blocks:
 - **Networking infrastructure** – the systems that connect your platform and allow access
-- **Core storage and metadata systems** – databases that index and track your datasets
+- **Core storage and metadata systems** – buckets and databases that hold platform configuration, logs and access policies
 - **Identity and security services** – systems that manage who can access what
 - **Monitoring and audit systems** – tools that track activity and maintain compliance records
 - **Baseline compute capacity** – the servers or processing power that keeps things running
 
 These exist whether or not anyone is using your platform.
 
-**Storage costs** come from five sources:
+**Storage costs** come from four sources:
 - **Hot storage** – keeping frequently accessed data fast and ready
 - **Cold storage** – archiving older data in cheaper, slower tiers
 - **Metadata and indexing** – systems that help users find and understand datasets
-- **Logs and audit trails** – records of access and activity for compliance
 - **Replication** – keeping copies of data across multiple locations
 
 **Data movement costs** arise from four areas:
@@ -288,7 +287,7 @@ export const lifecycleSceneData = [
     ],
     note: {
       label: 'Bottom line',
-      text: 'Provides the fastest access to retained curated outputs, with the highest modeled storage costs.',
+      text: 'Provides the fastest access to retained curated outputs, with the highest modelled storage costs.',
     },
     image: '/plots/costing-data-sharing/lifecycle-progression/lifecycle-keep-everything-anim-00.svg',
     imageSequence: lifecycleAnimationFrames('lifecycle-keep-everything'),
@@ -303,7 +302,7 @@ export const lifecycleSceneData = [
         items: [
           'Keep new curated outputs in S3 Standard for two years',
           'Then move them to Deep Archive',
-          'Retain curated outputs; deletion is not modeled',
+          'Retain curated outputs; deletion is not modelled',
         ],
       },
       {
@@ -364,11 +363,11 @@ export const lifecycleSceneData = [
 
 Each line represents a strategy, with labels showing its cumulative total over seven years.
 
-Earlier archiving lowers the modeled storage cost, but it does not stop total spending from rising: the model continues to add projects, and keeps all curated outputs.
+Earlier archiving lowers the modelled storage cost, but it does not stop total spending from rising: the model continues to add projects and, except under Lean retention, keeps all curated outputs.
 
 <div class="not-prose" style={{ margin: '1rem 0 2rem', background: 'rgb(156, 163, 174, 0.08)', borderRadius: '0.5rem', padding: '1rem' }}>
   <img
-    src={`${import.meta.env.BASE_URL}/plots/costing-data-sharing/lifecycle-scenario-comparison.svg`}
+    src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/plots/costing-data-sharing/lifecycle-scenario-comparison.svg`}
     alt="Total cost evolution curves over 7 years for full, balanced, and lean retention strategies"
     style={{ width: '100%', display: 'block' }}
   />
@@ -387,4 +386,4 @@ Many costs aren't obvious at first glance. There are costs imposed by moving dat
 
 The biggest lever you control is how you manage data over time. Your [retention strategy](#costs-over-time---the-impact-of-lifecycle-decisions)—what you keep and when you archive it—affects storage costs over the life of the platform. The illustration above models archiving curated data, not deleting it; actual savings depend on data growth, retention policies, access needs, and archive-related charges.
 
-Start by understanding your platform's characteristics. Are you internal or cross-organisation? What's your data growth rate? How long do you need to keep data? Then explore the detailed cost guides to see where your money goes and where you have levers to control it.
+Start by understanding your platform's characteristics. Are you internal or cross-organisation? What's your data growth rate? How long do you need to keep data? Then explore the detailed cost guides, [standing costs](../standing-costs/), [storage](../storage/) and [data movement](../data-movement-egress/), to see where your money goes and where you have levers to control it.
