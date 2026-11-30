@@ -11,7 +11,7 @@ and how it interfaces with other components.
 
 | Service        | Responsibility                                    | Technology                                      | Status      | Details                                                                |
 |------------------|---------------------------------------------------|-------------------------------------------------|-------------|------------------------------------------------------------------------|
-| Data Releaser           | Control plane for other services         | `data-releaser` (Go application)          | Release Candidate  | [data-releaser](../../technology/data-releaser) |
+| Data Releaser           | Control plane for other services         | `data-releaser` (Go application)          | Release Candidate  | [data-releaser](../../technology/data-releaser), [detailed design](../data-releaser) |
 | Data Copy        | Moving datasets into, and out of, the node        | `steps-s3-copy` (AWS Step Function), `copyrite` (Rust)           | Production  | [steps-s3-copy](../../technology/steps-s3-copy), [copyrite](../../technology/copyrite) |
 | Data Cache       | Temporary dataset storage and htsget data blocks | Amazon S3 | — | [Data Cache](#data-cache) |
 | htsget           | Serving authorised slices of genomic data         | `htsget-rs` (Rust) on AWS Lambda, VPC Lattice          | Production  | [htsget-rs](../../technology/htsget-rs), [AWS-native sharing](../../guides/aws-native-data-sharing) |

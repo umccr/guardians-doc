@@ -1,0 +1,137 @@
+---
+title: Data Releaser Solution
+---
+
+import DrawioDiagram from '../../../components/DrawioDiagram.astro';
+
+This page describes how the [data releaser](../../technology/data-releaser) works, including design decisions. It is a more detailed design view for the Data Releaser
+container in [Building Blocks](../3-building-blocks).
+
+## Overview
+
+The data releaser is the control plane for releasing data from a genomic data node. It is a command-line tool, written
+in Go, that an Operator runs under a single AWS session in the Data Control account. The tool grants a researcher's account
+access via `htsget` or direct `s3` policies. It's designed around:
+
+- writing share, copy and grant records to a ledger,
+- starting dataset copies on [steps-s3-copy](../../technology/steps-s3-copy),
+- writing the bucket and key policies that give researchers access to copied data, and
+- publishes a manifest to each researcher describing what they can reach.
+
+Data reaches a researcher through one of two release mechanisms:
+
+| | htsget | S3 |
+|---|---|---|
+| What is shared | Named sequencing libraries| A whole dataset |
+| Where the data is read from | In place, from the bucket that already holds it | A copy staged into a cache bucket that holds only that dataset |
+| How the researcher reads it | Region requests to [htsget-rs](../../technology/htsget-rs) over VPC Lattice | S3 reads straight from the cache bucket, from a nominated VPC |
+| What enforces access | The authorisation service, which htsget-rs consults on each request | The bucket policy and KMS key policy, which AWS evaluates on each request |
+| How expiry is enforced | The authorisation service ignores expired shares | An `aws:CurrentTime` condition in both policies |
+| When revocation takes effect | Once cached authorisation decisions expire | As soon as the policies are written |
+
+### Commands
+
+Every command that changes access also mentions the method, for example `share htsget` or `share s3`. The two mechanisms
+grant different kinds of access. The read-only verbs `list` and `validate` cover both mechanisms:
+
+| Command | Mechanisms | What it does |
+|---|---|---|
+| `stage` | S3 | Copies a dataset into its cache bucket |
+| `share` | S3, htsget | Grants a researcher account access |
+| `extend` | S3, htsget | Moves the expiry of an existing share or grant |
+| `revoke` | S3, htsget | Stops one researcher's access without touching the data |
+| `purge` | S3 | Destroys the cached copy of a dataset by scheduling deletion of its key |
+| `restore` | S3 | Takes a purge back while the key's deletion can still be cancelled |
+| `delete` | S3 | Empties the cache bucket of a purged dataset to reclaim storage |
+| `list` | both by default | Reports every record, including revoked, expired and purged ones |
+| `validate` | both by default | Checks the deployed infrastructure, and compares deployed S3 access with the ledger |
+
+## Components
+
+The data releaser has the following components:
+
+| Component | Account | Deployed by | Used by | Role |
+|---|---|---|---|---|
+| `data-releaser` CLI | Operator's machine, signed in to Data Control | Built from source | Both | The Operator's control surface |
+| Ledger (DynamoDB) | Data Control | This project (CDK) | Both | One table holding htsget shares, S3 copies and S3 grants |
+| Authorisation service | Data Control | This project (CDK) | htsget | Two Lambdas behind a private API Gateway REST API. The callout tells htsget-rs what a requester may read, and the admin interface serves other callers |
+| Manifest bucket | Data Control | This project (CDK) | Both | Holds one manifest per researcher account per mechanism |
+| Copy-completion Lambda and EventBridge rule | Data Control | This project (CDK) | S3 | Records the outcome of each dataset copy |
+| Cache bucket and KMS key, one pair per dataset | Data Control | This project, one CDK stack per dataset | S3 | Holds a copy of the dataset, encrypted under a key used for nothing else |
+| htsget-rs, VPC Lattice service network and RAM share | Data Control | The htsget deployment | htsget | Serves data to researcher VPCs |
+| Warehouse table of BAM locations | Warehouse account, shared through Lake Formation | Warehouse team | htsget | Maps each library to its BAM file in S3 |
+| Bioinformatics data bucket | Data account | Elsewhere | htsget | Holds the files htsget-rs serves |
+| steps-s3-copy state machine and working bucket | Data Control | The steps-s3-copy deployment | S3 | Moves dataset bytes into the cache bucket |
+| Source object store | External, S3-compatible | Information Asset Owner | S3 | Holds the authoritative copy of each dataset |
+| VPC, Lattice association, RAM acceptance and manifest read policy | Researcher account | Researcher onboarding | Both | Lets the researcher reach the data and read their manifest |
+
+## htsget mechanism
+
+<DrawioDiagram
+    src="diagrams/data-releaser-htsget.drawio.svg"
+    caption="The htsget mechanism. Blue lines are the path of a researcher request, which passes through the authorisation service and its share records."
+/>
+
+To share libraries, use the following:
+
+`share htsget --libraries <ids> --account <id> [--expiry <duration>]`:
+
+This will:
+
+1. Checks the inputs, and that the researcher's VPC ARN belongs to the account.
+2. Checks that the account has an active VPC Lattice association and that the manifest bucket can be written to.
+3. Resolves each library to the S3 prefix of its BAM file with one Athena query against the warehouse table, which is
+   shared into Data Control through Lake Formation. The prefix also covers the BAM index.
+4. Creates the share record, or returns an existing active share for the same libraries and account.
+5. Rebuilds the researcher's manifest from their active shares.
+
+A share's library set can't be changed. Libraries are added with another share, and removed by revoking and sharing
+again.
+
+After the share is complete, htsget-rs takes over control of authorising requests using VPC Lattice. Requests will
+be cached using `Cache-Control` headers, which means that if a share is revoked, it may not be immediately visible until
+the cache expires.
+
+Before the first htsget share, the researcher accepts the RAM share of the VPC Lattice service network, associates
+their VPC with it, and grants their IAM principals read access to their manifest. The Operator adds the account to the
+manifest bucket policy, which is a CDK parameter, and runs `validate htsget --account <id>` to check the setup.
+
+## S3 mechanism
+
+<DrawioDiagram
+    src="diagrams/data-releaser-s3.drawio.svg"
+    caption="The S3 mechanism. Blue lines are the dataset bytes. The researcher reads the cache bucket directly, and AWS checks the bucket and key policies on each read."
+/>
+
+The ledger keeps copies and grants as separate records because they have separate lifetimes. A **copy** is one
+transfer of a dataset into its cache bucket. A **grant** is one researcher account's access to a copy, from one VPC,
+until an optional expiry. A dataset shared with several researchers is copied once, and access can be given back
+without copying again.
+
+| Record | States | Notes |
+|---|---|---|
+| Copy | `copying`, `staged`, `failed`, `purged`, `deleted` | Only a `staged` copy can be granted |
+| Grant | `granted`, `revoked` | `expired` is derived from the expiry when read, so an expired grant can still be extended |
+
+Each dataset gets its own bucket and KMS key, deployed in its own CDK stack,
+
+To stage a copy, run `stage s3 --dataset-uri <uri>`. When the copy finishes, an EventBridge rule triggers the
+copy-completion Lambda. It records the copy as `staged` only if the run succeeded and no object failed, and as `failed` otherwise.
+
+Then, to share a dataset, run `share s3 --dataset-uri <uri> --account <id> --target-vpc-id <vpc> [--expiry <duration>]` which
+picks the newest `staged` copy and writes the key and bucket policy.
+
+`extend s3 <grant-id> --duration <duration>` records a new expiry and re-renders both policies. This works on an
+expired grant too, since its statements are still deployed. `revoke s3 <grant-id>` re-renders the policies without the
+grant, bucket policy first, and then records the revocation.
+
+## Researcher manifests
+
+Each researcher account gets up to two JSON manifests in the manifest bucket, one per mechanism:
+
+| | htsget manifest | s3 manifest |
+|---|---|---|
+| Key | `manifests/<account>/manifest.json` | `datasets/<account>/manifest.json` |
+| Contents | The htsget-rs base URL, and each library with its expiry and request paths | Each grant's bucket, region, key ARN, target VPC and expiry |
+
+Manifests are descriptive only, and nothing reads them when authorising a request.
