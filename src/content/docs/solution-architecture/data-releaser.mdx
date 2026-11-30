@@ -25,7 +25,7 @@ Data reaches a researcher through one of two release mechanisms:
 | What is shared | Named sequencing libraries| A whole dataset |
 | Where the data is read from | In place, from the bucket that already holds it | A copy staged into a cache bucket that holds only that dataset |
 | How the researcher reads it | Region requests to [htsget-rs](../../technology/htsget-rs) over VPC Lattice | S3 reads straight from the cache bucket, from a nominated VPC |
-| What enforces access | The authorisation service, which htsget-rs consults on each request | The bucket policy and KMS key policy, which AWS evaluates on each request |
+| What enforces access | The authorisation service, whose decisions htsget-rs caches and enforces | The bucket policy and KMS key policy, which AWS evaluates on each request |
 | How expiry is enforced | The authorisation service ignores expired shares | An `aws:CurrentTime` condition in both policies |
 | When revocation takes effect | Once cached authorisation decisions expire | As soon as the policies are written |
 
@@ -74,12 +74,16 @@ The data releaser has the following components:
 
 To share libraries, use the following:
 
-`share htsget --libraries <ids> --account <id> [--expiry <duration>]`:
+`share htsget --libraries <ids> --account <id> [--target-vpc-arn <arn>] [--expiry <duration>]`:
 
 This will:
 
-1. Checks the inputs, and that the researcher's VPC ARN belongs to the account.
-2. Checks that the account has an active VPC Lattice association and that the manifest bucket can be written to.
+1. Checks the inputs and resolves the researcher's VPC ARN, from `--target-vpc-arn` or, if the flag is left out, from
+   `researchers.<account>.targetVpcArn` in the config file. It fails if neither is set, or if the ARN doesn't belong to
+   the account, because the authorisation service matches requests on this ARN exactly.
+2. Checks that AWS RAM shows an active share association for the account, as a sign that the VPC Lattice service
+   network has been shared with it, and that the manifest bucket can be written to. This doesn't check that the
+   researcher's VPC is associated with the service network, which the researcher has to confirm separately.
 3. Resolves each library to the S3 prefix of its BAM file with one Athena query against the warehouse table, which is
    shared into Data Control through Lake Formation. The prefix also covers the BAM index.
 4. Creates the share record, or returns an existing active share for the same libraries and account.
@@ -88,13 +92,17 @@ This will:
 A share's library set can't be changed. Libraries are added with another share, and removed by revoking and sharing
 again.
 
-After the share is complete, htsget-rs takes over control of authorising requests using VPC Lattice. Requests will
-be cached using `Cache-Control` headers, which means that if a share is revoked, it may not be immediately visible until
-the cache expires.
+After the share is created, htsget-rs authorises requests through the authorisation service, which looks up the shares
+for the VPC ARN that VPC Lattice attaches to each request. htsget-rs caches the service's authorisation responses for as
+long as their `Cache-Control` headers allow, which is the shortest remaining lifetime of the matched shares, capped at
+one hour by default. Only these access decisions are cached, not genomic data, and nothing outside htsget-rs can flush
+them. If a share is revoked, the researcher can keep access until the cached authorisation response expires.
 
 Before the first htsget share, the researcher accepts the RAM share of the VPC Lattice service network, associates
 their VPC with it, and grants their IAM principals read access to their manifest. The Operator adds the account to the
-manifest bucket policy, which is a CDK parameter, and runs `validate htsget --account <id>` to check the setup.
+manifest bucket policy, which is a CDK parameter, and records the researcher's VPC ARN in the config file. They then
+run `validate htsget --account <id>`, which checks the RAM share and the manifest bucket policy. It only confirms that
+the researcher's VPC can reach htsget-rs if the researcher has deployed the optional test Lambda for it to invoke.
 
 ## S3 mechanism
 
@@ -113,7 +121,7 @@ without copying again.
 | Copy | `copying`, `staged`, `failed`, `purged`, `deleted` | Only a `staged` copy can be granted |
 | Grant | `granted`, `revoked` | `expired` is derived from the expiry when read, so an expired grant can still be extended |
 
-Each dataset gets its own bucket and KMS key, deployed in its own CDK stack,
+Each dataset gets its own bucket and KMS key, deployed in its own CDK stack.
 
 To stage a copy, run `stage s3 --dataset-uri <uri>`. When the copy finishes, an EventBridge rule triggers the
 copy-completion Lambda. It records the copy as `staged` only if the run succeeded and no object failed, and as `failed` otherwise.
@@ -123,7 +131,7 @@ picks the newest `staged` copy and writes the key and bucket policy.
 
 `extend s3 <grant-id> --duration <duration>` records a new expiry and re-renders both policies. This works on an
 expired grant too, since its statements are still deployed. `revoke s3 <grant-id>` re-renders the policies without the
-grant, bucket policy first, and then records the revocation.
+grant and then records the revocation.
 
 ## Researcher manifests
 

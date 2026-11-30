@@ -26,8 +26,8 @@ import ArchitectureFloat from "../../../components/ArchitectureFloat.astro";
         **htsget.** The researcher streams regions of named sequencing libraries through [htsget-rs](../htsget-rs)
         over a private AWS VPC Lattice connection, as described in [AWS-native data
         sharing](../../guides/aws-native-data-sharing). The tool looks up each library's BAM file in a data warehouse
-        and records a share for the researcher's AWS account. htsget-rs checks each request against that record by
-        calling the tool's authorisation service, and enforces its decision.
+        and records a share for the researcher's AWS account. htsget-rs gets access decisions for that share from
+        the tool's authorisation service, caches them and enforces them.
       </li>
       <li>
         **S3.** The tool stages a whole dataset into a cache bucket of its own, encrypted with its own KMS key, using
@@ -50,7 +50,7 @@ import ArchitectureFloat from "../../../components/ArchitectureFloat.astro";
         another transfer.
       </li>
       <li>
-        Expiry is checked on every request, by the authorisation service or by a time condition in the policies,
+        Expiry is checked when data is requested, by the authorisation service or by a time condition in the policies,
         rather than by a scheduled job. Revoking an S3 grant stops reads as soon as the policies are written, and
         revoking an htsget share takes effect once htsget-rs's cached decisions expire, within an hour by default.
       </li>
