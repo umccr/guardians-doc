@@ -46,16 +46,13 @@ export default defineConfig({
             {
                 label: 'Solution Architecture',
                 items: [
-                    "solution-architecture/0-overview",
-                    "solution-architecture/1-landscape-and-scope",
-                    "solution-architecture/2-system-context",
-                    "solution-architecture/3-building-blocks",
-                    "solution-architecture/4-runtime-scenarios",
-                    "solution-architecture/5-deployment",
-                    // "solution-architecture/6-data-architecture", // hidden from sidebar for now (page still builds)
-                    "solution-architecture/7-security",
-                    // "solution-architecture/8-operations", // hidden from sidebar for now (page still builds)
-                    // "solution-architecture/9-risks-and-technical-debt", // hidden from sidebar for now (page still builds)
+                    "solution-architecture/overview",
+                    "solution-architecture/landscape-and-scope",
+                    "solution-architecture/system-context",
+                    "solution-architecture/building-blocks",
+                    "solution-architecture/runtime-scenarios",
+                    "solution-architecture/deployment",
+                    "solution-architecture/security",
                     {
                         label: 'Detailed Designs',
                         items: [
@@ -113,8 +110,8 @@ export default defineConfig({
             label: 'Reports',
             items: [
                 "reports/costing-data-sharing-platform/costing-scrollytell",
-                "reports/sustainability/sustainability-report",
-                "reports/seqera-ux-report",
+                "reports/sustainability-plan",
+                "reports/seqera-ux",
                 "reports/genomics-tre",
                 "reports/legal-landscape"
             ],
