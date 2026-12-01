@@ -169,16 +169,12 @@ const markLink = 'group flex rounded-xs focus-visible:outline-none';
 					{pillar.capabilities.map((c) => (
 						<div class="py-1">
 							{c.differences.length > 0 ? (
-								<a
-									href={capabilityHref(c)}
-									title={describe(c)}
-									class="mb-1 block text-xs text-accent-600 no-underline hover:underline"
-								>
-									{c.index} {c.name}
+								<a href={capabilityHref(c)} class="mb-1 block text-xs text-accent-600 no-underline hover:underline">
+									{c.index} {c.name}<span class="sr-only">: {describe(c)}</span>
 								</a>
 							) : (
 								<span class="mb-1 block text-xs text-gray-500">
-									{c.index} {c.name}
+									{c.index} {c.name}<span class="sr-only">: {describe(c)}</span>
 								</span>
 							)}
 							<span class="flex flex-wrap gap-[3px]">
@@ -220,15 +216,12 @@ const markLink = 'group flex rounded-xs focus-visible:outline-none';
 		}
 	</div>
 
-	<div
-		data-satre-tip
-		hidden
-		aria-hidden="true"
-		class="pointer-events-none absolute z-10 w-max max-w-[min(20rem,100%)] rounded-md bg-gray-900 px-3 py-2 text-xs leading-snug text-white shadow-lg"
-	>
-		<p><strong data-tip-field="id"></strong> <span data-tip-field="heading" class="text-gray-300"></span></p>
-		<p class="mt-1"><span class="text-gray-400">SATRE:</span> <span data-tip-field="satre"></span></p>
-		<p class="mt-1"><span class="text-gray-400">Omics:</span> <span data-tip-field="omics"></span></p>
+	<div data-satre-tip hidden aria-hidden="true" class="absolute z-10 w-max max-w-[min(20rem,100%)] pt-1.5">
+		<div class="rounded-md bg-gray-900 px-3 py-2 text-xs leading-snug text-white shadow-lg">
+			<p><strong data-tip-field="id"></strong> <span data-tip-field="heading" class="text-gray-300"></span></p>
+			<p class="mt-1"><span class="text-gray-400">SATRE:</span> <span data-tip-field="satre"></span></p>
+			<p class="mt-1"><span class="text-gray-400">Omics:</span> <span data-tip-field="omics"></span></p>
+		</div>
 	</div>
 </figure>
 
@@ -238,6 +231,7 @@ const markLink = 'group flex rounded-xs focus-visible:outline-none';
 		const hide = () => (tip.hidden = true);
 
 		const show = (target: EventTarget | null) => {
+			if (target instanceof Node && tip.contains(target)) return;
 			const mark = target instanceof Element ? target.closest<HTMLElement>('[data-tip-id]') : null;
 			if (!mark) return hide();
 
@@ -253,7 +247,7 @@ const markLink = 'group flex rounded-xs focus-visible:outline-none';
 			const area = map.getBoundingClientRect();
 			const left = m.left + m.width / 2 - area.left - tip.offsetWidth / 2;
 			tip.style.left = `${Math.max(0, Math.min(left, area.width - tip.offsetWidth))}px`;
-			tip.style.top = `${m.bottom - area.top + 6}px`;
+			tip.style.top = `${m.bottom - area.top}px`;
 		};
 
 		// The Colour by buttons show the marks and key of one view.
@@ -272,5 +266,6 @@ const markLink = 'group flex rounded-xs focus-visible:outline-none';
 		map.addEventListener('focusin', (e) => show(e.target));
 		map.addEventListener('mouseleave', hide);
 		map.addEventListener('focusout', hide);
+		document.addEventListener('keydown', (e) => e.key === 'Escape' && hide());
 	}
 </script>
