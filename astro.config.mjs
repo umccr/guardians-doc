@@ -10,6 +10,11 @@ import { LikeC4VitePlugin } from 'likec4/vite-plugin';
 export default defineConfig({
     site: 'https://guardians.ccgcm.dev',
 
+    redirects: {
+        '/requirements/satre-genomics': '/requirements/satre-omics',
+        '/reports/genomics-tre': '/reports/omics-tre',
+    },
+
     // if published without a custom domain in github then we need the project name in the URL base
     // site: 'https://umccr.github.io',
     // base: '/guardians-doc',
@@ -38,7 +43,7 @@ export default defineConfig({
                     "requirements/overview",
                     "requirements/roles",
                     "requirements/glossary",
-                    "requirements/satre-genomics",
+                    "requirements/satre-omics",
                     "requirements/dataset-formatting",
                     "requirements/data-copying"
                 ]
@@ -112,7 +117,7 @@ export default defineConfig({
                 "reports/costing-data-sharing-platform/costing-scrollytell",
                 "reports/sustainability-plan",
                 "reports/seqera-ux",
-                "reports/genomics-tre",
+                "reports/omics-tre",
                 "reports/legal-landscape"
             ],
             },

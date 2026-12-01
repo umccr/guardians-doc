@@ -7,5 +7,9 @@
 @theme {
 	--color-status-agreed: var(--color-blue-900);
 	--color-status-open: var(--color-blue-500);
-	--color-status-proposed: var(--color-blue-300);
+	--color-status-proposed: var(--color-blue-400);
+
+	--color-type-change: var(--color-pink-900);
+	--color-type-note: var(--color-pink-600);
+	--color-type-feedback: var(--color-pink-400);
 }

@@ -1,0 +1,31 @@
+---
+// The small square that represents a SATRE requirement or omics entry.
+// A new omics requirement is round. By default its colour is the status of
+// the entry, and a mark with no colour is grey.
+import type { HTMLAttributes } from 'astro/types';
+import type { EntryStatus } from '../../data/satre/omics-entries';
+import type { MarkColour } from '../../data/satre/omics-views';
+
+interface Props extends Omit<HTMLAttributes<'span'>, 'class'> {
+	status?: EntryStatus;
+	colour?: MarkColour;
+	outline?: boolean;
+	round?: boolean;
+	class?: string;
+}
+const { status, colour = status, outline = false, round = false, class: className, ...attributes } = Astro.props;
+
+const fill = {
+	agreed: 'bg-status-agreed',
+	open: 'bg-status-open',
+	proposed: 'bg-status-proposed',
+	change: 'bg-type-change',
+	note: 'bg-type-note',
+	feedback: 'bg-type-feedback',
+} satisfies Record<MarkColour, string>;
+
+const look = outline ? 'inset-ring-2 inset-ring-gray-600' : colour ? fill[colour] : 'bg-gray-200';
+const base = 'inline-block size-3.5 flex-none [print-color-adjust:exact] [&[hidden]]:hidden';
+---
+
+<span aria-hidden="true" class:list={[base, round ? 'rounded-full' : 'rounded-xs', look, className]} {...attributes}></span>

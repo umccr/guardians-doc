@@ -1,11 +1,11 @@
-// The working group's genomics position on SATRE, with an entry for each
+// The working group's omics position on SATRE, with an entry for each
 // difference and for each SATRE requirement it reviewed without change.
 //
-// The entries are written on the SATRE for Genomics page,
-// src/content/docs/requirements/satre-genomics.mdx. Each one is an <Entry> tag
+// The entries are written on the SATRE for Omics page,
+// src/content/docs/requirements/satre-omics.mdx. Each one is an <Entry> tag
 // that holds the fields of the entry, followed by its discussion:
 //
-//   <Entry id="2.1.G1" capability="2.1" title="Dynamic compute"
+//   <Entry id="2.1.OMICS-1" capability="2.1" title="Dynamic compute"
 //     topic="Scalable compute" type="new" status="open"
 //     statusText="Open (Meeting #7)." />
 //
@@ -43,13 +43,13 @@ export const statusLabels = {
 	proposed: 'Proposed',
 } satisfies Record<EntryStatus, string>;
 
-export interface GenomicsEntry {
+export interface OmicsEntry {
 	/**
 	 * The key of the entry.
 	 */
 	id: string;
 	/**
-	 * The ID shown to readers, e.g. "2.1.G1" or "General".
+	 * The ID shown to readers, e.g. "2.1.OMICS-1" or "General".
 	 */
 	label: string;
 	/**
@@ -57,7 +57,7 @@ export interface GenomicsEntry {
 	 */
 	title: string;
 	/**
-	 * The heading of the entry on the SATRE for Genomics page.
+	 * The heading of the entry on the SATRE for Omics page.
 	 */
 	heading: string;
 	/**
@@ -89,13 +89,13 @@ export interface GenomicsEntry {
 	 */
 	capability?: string;
 	/**
-	 * The id of the entry heading on the SATRE for Genomics page.
+	 * The id of the entry heading on the SATRE for Omics page.
 	 */
 	anchor: string;
 }
 
-export const isNew = (entry: GenomicsEntry) => entry.type === 'new';
-export const isDifference = (entry: GenomicsEntry) => entry.type !== 'unchanged';
+export const isNew = (entry: OmicsEntry) => entry.type === 'new';
+export const isDifference = (entry: OmicsEntry) => entry.type !== 'unchanged';
 
 const capabilityIndexes = new Set(satreRequirements.map((r) => r.capabilityIndex));
 
@@ -118,12 +118,12 @@ const tagFields = z.object({
 });
 
 const fail = (id: unknown, problem: string) =>
-	new Error(`<Entry id="${id}"> on the SATRE for Genomics page: ${problem}`);
+	new Error(`<Entry id="${id}"> on the SATRE for Omics page: ${problem}`);
 
 /**
  * Checks the attributes of a tag, and fills in the required fields.
  */
-export function toEntry(attributes: Record<string, unknown>): GenomicsEntry {
+export function toEntry(attributes: Record<string, unknown>): OmicsEntry {
 	const parsed = tagFields.safeParse(attributes);
 	if (!parsed.success) throw fail(attributes.id, z.prettifyError(parsed.error));
 	const fields = parsed.data;
@@ -138,10 +138,10 @@ export function toEntry(attributes: Record<string, unknown>): GenomicsEntry {
 	};
 }
 
-const page = await getEntry('docs', 'requirements/satre-genomics');
-if (!page?.body) throw new Error('cannot read the source of the SATRE for Genomics page');
+const page = await getEntry('docs', 'requirements/satre-omics');
+if (!page?.body) throw new Error('cannot read the source of the SATRE for Omics page');
 
-export const genomicsEntries: GenomicsEntry[] = [];
+export const omicsEntries: OmicsEntry[] = [];
 const ids = new Set<string>();
 visit(unified().use(remarkParse).use(remarkMdx).parse(page.body), 'mdxJsxFlowElement', (node) => {
 	if (node.name !== 'Entry') return;
@@ -154,25 +154,25 @@ visit(unified().use(remarkParse).use(remarkMdx).parse(page.body), 'mdxJsxFlowEle
 	if (ids.has(entry.id)) throw fail(entry.id, 'another entry has the same ID');
 
 	ids.add(entry.id);
-	genomicsEntries.push(entry);
+	omicsEntries.push(entry);
 });
 
 /**
  * The topics of the entries.
  */
-export const topicsOf = (entries: GenomicsEntry[]) => [...new Set(entries.map((e) => e.topic))];
+export const topicsOf = (entries: OmicsEntry[]) => [...new Set(entries.map((e) => e.topic))];
 
-const PAGE = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/requirements/satre-genomics/`;
+const PAGE = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/requirements/satre-omics/`;
 
 /**
- * Link to the full entry on the SATRE for Genomics page.
+ * Link to the full entry on the SATRE for Omics page.
  */
-export function fullEntryHref(entry: GenomicsEntry): string {
+export function fullEntryHref(entry: OmicsEntry): string {
 	return `${PAGE}#${entry.anchor}`;
 }
 
 /**
- * Link to the summary list on the SATRE for Genomics page.
+ * Link to the summary list on the SATRE for Omics page.
  */
 export function summaryHref(filter: { topic?: string; status?: EntryStatus }): string {
 	const set = Object.entries(filter).filter((pair): pair is [string, string] => !!pair[1]);

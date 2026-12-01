@@ -1,9 +1,9 @@
 ---
-// The genomics entries for one topic, as a list that opens in place. The
+// The omics entries for one topic, as a list that opens in place. The
 // report puts one at the end of each topic section, so a reader can see the
 // entries behind that section without leaving it.
-import { fullEntryHref, genomicsEntries, isDifference } from '../../data/satre/genomics-entries';
-import { plural, statusPhrase } from '../../data/satre/genomics-views';
+import { fullEntryHref, omicsEntries, isDifference } from '../../data/satre/omics-entries';
+import { plural, statusPhrase } from '../../data/satre/omics-views';
 import EntryList from './EntryList.astro';
 
 interface Props {
@@ -11,9 +11,9 @@ interface Props {
 }
 
 const { topic } = Astro.props;
-const entries = genomicsEntries.filter((e) => e.topic === topic);
+const entries = omicsEntries.filter((e) => e.topic === topic);
 if (entries.length === 0) {
-	throw new Error(`<TopicEntries topic="${topic}">: no entry on the SATRE for Genomics page has this topic`);
+	throw new Error(`<TopicEntries topic="${topic}">: no entry on the SATRE for Omics page has this topic`);
 }
 
 const differences = entries.filter(isDifference);
