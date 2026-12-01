@@ -8,7 +8,7 @@ and the summary list on the [SATRE for Omics](../../content/docs/requirements/sa
 |---|---|
 | `satre.ts` | Downloads the SATRE specification YAML for `SATRE_VERSION` from [sa-tre/satre-specification](https://github.com/sa-tre/satre-specification) when the site builds, and parses it into a list of requirements. |
 | `omics-entries.ts` | Reads the working group's omics entries from the `<Entry>` tags on the SATRE for Omics page. |
-| `omics-views.ts` | Groups the SATRE requirements and those entries by pillar and capability, and counts the entries by status, for the components that show them. |
+| `omics-views.ts` | Groups the SATRE requirements and those entries by pillar and capability, and counts the entries by status and type, for the components that show them. |
 
 ## Updating the SATRE specification
 

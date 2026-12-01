@@ -1,15 +1,19 @@
 ---
 // A map of SATRE, with one square for each requirement, grouped by pillar and
-// capability. A square is coloured by the status of the omics entry on that
-// requirement, and grey if it has no omics difference. A new omics
+// capability. A square is grey if it has no omics difference, and otherwise
+// is coloured by the omics entry on that requirement. Colour by buttons switch
+// between colouring it by the status of the entry and by its type. A new omics
 // requirement is a round mark at the end of the capability that it belongs to.
 //
-// Every capability gets a row of its own, in SATRE's order. A row with a
-// omics difference links to its entries, and a row without one is grey.
+// Every capability gets a row of its own, in SATRE's order. The name of a
+// capability with an omics difference links to its entries. A mark with an
+// entry links to that entry, and every mark shows its requirement in a
+// tooltip when it is hovered over or has keyboard focus.
 import { SATRE_VERSION, SATRE_SPEC_URL } from '../../data/satre/satre';
-import { EntryStatus, fullEntryHref, statusLabels } from '../../data/satre/omics-entries';
-import { mapTotals, pillarGroups, plural } from '../../data/satre/omics-views';
-import type { CapabilityGroup } from '../../data/satre/omics-views';
+import { EntryStatus, fullEntryHref, statusLabels, typeLabels } from '../../data/satre/omics-entries';
+import type { EntryType, OmicsEntry } from '../../data/satre/omics-entries';
+import { MapView, mapTotals, markColour, pillarGroups, plural } from '../../data/satre/omics-views';
+import type { CapabilityGroup, MapRequirement, MarkColour } from '../../data/satre/omics-views';
 import Mark from './Mark.astro';
 
 interface Props {
@@ -17,6 +21,12 @@ interface Props {
 }
 const groups = pillarGroups(Astro.props.pillars.split(' '));
 const totals = mapTotals(groups);
+const list = (items: string[]) => new Intl.ListFormat('en-AU').format(items);
+
+const viewLabels = { status: 'Status', type: 'Type' } satisfies Record<MapView, string>;
+const shownFirst = (view: MapView) => view === MapView[0];
+
+const viewOf = (view: MapView) => ({ 'data-view-of': view, hidden: !shownFirst(view) });
 
 const capabilityHref = (c: CapabilityGroup) => fullEntryHref(c.overview ?? c.differences[0]);
 
@@ -30,29 +40,124 @@ const describe = (c: CapabilityGroup) => {
 		.filter(Boolean)
 		.join(', ');
 };
+
+// What the coloured squares are.
+const typeParts = {
+	change: (n: number) => `${n} ${n === 1 ? 'is a change' : 'are changes'}`,
+	note: (n: number) => `${n} ${n === 1 ? 'is a note' : 'are notes'} that keep the SATRE line`,
+	feedback: (n: number) => `${n} ${n === 1 ? 'is' : 'are'} feedback for SATRE`,
+} satisfies Partial<Record<EntryType, (n: number) => string>>;
+const typeSummary = list(
+	Object.entries(typeParts).flatMap(([type, part]) => {
+		const n = totals.byType.get(type as EntryType) ?? 0;
+		return n > 0 ? [part(n)] : [];
+	}),
+);
+
+// What each colour means in each view.
+interface KeyItem {
+	label: string;
+	colour?: MarkColour;
+	count: number;
+}
+const count = (type: EntryType) => totals.byType.get(type) ?? 0;
+const asWritten: KeyItem = { label: 'As written or not yet reviewed', count: totals.asWritten };
+const colourKey: Record<MapView, KeyItem[]> = {
+	status: [
+		...EntryStatus.options.map((s) => ({ label: statusLabels[s], colour: s, count: totals.byStatus.get(s) ?? 0 })),
+		asWritten,
+	],
+	type: [
+		{ label: 'Change or new requirement', colour: 'change', count: count('change') + totals.newRequirements },
+		{ label: 'Note', colour: 'note', count: count('note') },
+		{ label: 'Feedback', colour: 'feedback', count: count('feedback') },
+		asWritten,
+	],
+};
+
+// The heading of a tooltip.
+const entryHeading = (e: OmicsEntry) =>
+	`${e.type === 'new' ? 'New requirement' : typeLabels[e.type]}, ${statusLabels[e.status].toLowerCase()}`;
+
+const tip = ({ requirement: r, entry: e }: MapRequirement) => ({
+	'data-tip-id': r.id,
+	'data-tip-heading': e ? entryHeading(e) : 'No omics entry',
+	'data-tip-satre': r.statement,
+	'data-tip-omics': e?.title,
+});
+
+const newTip = (e: OmicsEntry) => ({
+	'data-tip-id': e.label,
+	'data-tip-heading': entryHeading(e),
+	'data-tip-omics': e.title,
+});
+
+const ring =
+	'group-hover:ring-2 group-hover:ring-gray-900 group-hover:ring-offset-1 group-focus-visible:ring-2 group-focus-visible:ring-accent-600 group-focus-visible:ring-offset-1';
+const markLink = 'group flex rounded-xs focus-visible:outline-none';
 ---
 
-<figure class="not-content my-6 text-sm">
-	<figcaption class="mb-3 text-base text-gray-700">
-		<strong class="text-gray-900">{totals.asWritten} of the {totals.requirements} requirements</strong> in pillars{' '}
-		{new Intl.ListFormat('en-AU').format(groups.map((p) => p.index))} of{' '}
-		<a href={SATRE_SPEC_URL} class="text-accent-600 underline">SATRE v{SATRE_VERSION}</a> apply to omics as written.
-		Each square is one requirement. The coloured squares are the {totals.changed} with an omics difference, and the
-		round marks are {totals.newRequirements} new requirements.
+<figure class="not-content relative my-6 text-sm" data-satre-map>
+	<figcaption class="mb-3 space-y-2 text-base text-gray-700">
+		<p>
+			Each square is one SATRE requirement, in the row of its capability. Its colour shows the status or the type of
+			the group's omics entry on it, and the Colour by buttons switch between the two. In the Status view a darker blue
+			is more settled, and in the Type view a darker magenta is a bigger change to SATRE. Hover over a mark to see its
+			requirement, and select a coloured mark to read its entry.
+		</p>
+		<p>
+			<strong class="text-gray-900">{totals.changed} of the {totals.requirements} requirements</strong> in pillars{' '}
+			{list(groups.map((p) => p.index))} of{' '}
+			<a href={SATRE_SPEC_URL} class="text-accent-600 underline">SATRE v{SATRE_VERSION}</a> are coloured. Of these,{' '}
+			{typeSummary}. There {totals.newRequirements === 1 ? 'is' : 'are'} also{' '}
+			{plural(totals.newRequirements, 'new requirement')}.
+		</p>
 	</figcaption>
 
-	<ul class="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-gray-700">
+	<dl class="mb-4 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-gray-700">
+		<dt class="text-xs font-semibold text-gray-500">Colour by</dt>
+		<dd>
+			<div role="group" aria-label="Colour marks by" class="inline-flex gap-0.5 rounded-md border border-gray-300 p-0.5">
+				{
+					MapView.map((view) => (
+						<button
+							type="button"
+							data-view-button={view}
+							aria-pressed={shownFirst(view) ? 'true' : 'false'}
+							class="cursor-pointer rounded border-0 bg-transparent px-3 py-0.5 font-[inherit] text-sm text-gray-700 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-accent-600 aria-pressed:bg-accent-600 aria-pressed:text-white"
+						>
+							{viewLabels[view]}
+						</button>
+					))
+				}
+			</div>
+		</dd>
+		<dt class="text-xs font-semibold text-gray-500">Mark</dt>
+		<dd>
+			<ul class="flex flex-wrap gap-x-4 gap-y-1">
+				<li class="flex items-center gap-1.5"><Mark outline /> One SATRE requirement</li>
+				<li class="flex items-center gap-1.5"><Mark outline round /> New omics requirement, not in SATRE</li>
+			</ul>
+		</dd>
 		{
-			EntryStatus.options.map((s) => (
-				<li class="flex items-center gap-1.5">
-					<Mark status={s} /> {statusLabels[s]} <span class="text-gray-500">{totals.byStatus.get(s) ?? 0}</span>
-				</li>
+			MapView.map((view) => (
+				<>
+					<dt class="text-xs font-semibold text-gray-500" {...viewOf(view)}>
+						Colour
+					</dt>
+					<dd {...viewOf(view)}>
+						<ul class="flex flex-wrap gap-x-4 gap-y-1">
+							{colourKey[view].map((k) => (
+								<li class="flex items-center gap-1.5">
+									<Mark colour={k.colour} /> {k.label} <span class="text-gray-500">{k.count}</span>
+								</li>
+							))}
+						</ul>
+					</dd>
+				</>
 			))
 		}
-		<li class="flex items-center gap-1.5">
-			<Mark /> As written <span class="text-gray-500">{totals.asWritten}</span>
-		</li>
-	</ul>
+	</dl>
 
 	<div class="grid grid-cols-2 items-start gap-x-5 gap-y-4 md:grid-cols-4">
 		{
@@ -61,36 +166,111 @@ const describe = (c: CapabilityGroup) => {
 					<h3 class="mb-1 border-b border-gray-300 pb-1 text-xs font-semibold">
 						{pillar.index}. {pillar.name}
 					</h3>
-					{pillar.capabilities.map((c) => {
-						const row = (
-							<>
-								<span class="mb-1 block text-xs">
+					{pillar.capabilities.map((c) => (
+						<div class="py-1">
+							{c.differences.length > 0 ? (
+								<a
+									href={capabilityHref(c)}
+									title={describe(c)}
+									class="mb-1 block text-xs text-accent-600 no-underline hover:underline"
+								>
+									{c.index} {c.name}
+								</a>
+							) : (
+								<span class="mb-1 block text-xs text-gray-500">
 									{c.index} {c.name}
 								</span>
-								<span class="flex flex-wrap gap-[3px]">
-									{c.requirements.map((e) => (
-										<Mark status={e?.status} />
-									))}
-									{c.newRequirements.map((e) => (
-										<Mark status={e.status} round />
-									))}
-								</span>
-							</>
-						);
-						return c.differences.length > 0 ? (
-							<a
-								href={capabilityHref(c)}
-								title={describe(c)}
-								class="block rounded-md py-1 text-inherit no-underline hover:bg-gray-100"
-							>
-								{row}
-							</a>
-						) : (
-							<div class="py-1 text-gray-500">{row}</div>
-						);
-					})}
+							)}
+							<span class="flex flex-wrap gap-[3px]">
+								{c.requirements.map((r) =>
+									r.entry ? (
+										<a
+											href={fullEntryHref(r.entry)}
+											class={markLink}
+											aria-label={`${r.requirement.id}, ${entryHeading(r.entry)}: ${r.entry.title}`}
+											{...tip(r)}
+										>
+											{MapView.map((view) => (
+												<Mark colour={markColour(view, r.entry)} class={ring} {...viewOf(view)} />
+											))}
+										</a>
+									) : (
+										<span class="group flex" {...tip(r)}>
+											<Mark class="group-hover:ring-2 group-hover:ring-gray-400 group-hover:ring-offset-1" />
+										</span>
+									),
+								)}
+								{c.newRequirements.map((e) => (
+									<a
+										href={fullEntryHref(e)}
+										class={markLink}
+										aria-label={`${e.label}, ${entryHeading(e)}: ${e.title}`}
+										{...newTip(e)}
+									>
+										{MapView.map((view) => (
+											<Mark colour={markColour(view, e)} round class={ring} {...viewOf(view)} />
+										))}
+									</a>
+								))}
+							</span>
+						</div>
+					))}
 				</section>
 			))
 		}
 	</div>
+
+	<div
+		data-satre-tip
+		hidden
+		aria-hidden="true"
+		class="pointer-events-none absolute z-10 w-max max-w-[min(20rem,100%)] rounded-md bg-gray-900 px-3 py-2 text-xs leading-snug text-white shadow-lg"
+	>
+		<p><strong data-tip-field="id"></strong> <span data-tip-field="heading" class="text-gray-300"></span></p>
+		<p class="mt-1"><span class="text-gray-400">SATRE:</span> <span data-tip-field="satre"></span></p>
+		<p class="mt-1"><span class="text-gray-400">Omics:</span> <span data-tip-field="omics"></span></p>
+	</div>
 </figure>
+
+<script>
+	for (const map of document.querySelectorAll<HTMLElement>('[data-satre-map]')) {
+		const tip = map.querySelector<HTMLElement>('[data-satre-tip]')!;
+		const hide = () => (tip.hidden = true);
+
+		const show = (target: EventTarget | null) => {
+			const mark = target instanceof Element ? target.closest<HTMLElement>('[data-tip-id]') : null;
+			if (!mark) return hide();
+
+			// Fill in each field, and leave out a line whose field the mark doesn't have.
+			for (const field of tip.querySelectorAll<HTMLElement>('[data-tip-field]')) {
+				const value = mark.getAttribute(`data-tip-${field.dataset.tipField}`);
+				field.textContent = value;
+				field.closest('p')!.hidden = value === null;
+			}
+
+			tip.hidden = false;
+			const m = mark.getBoundingClientRect();
+			const area = map.getBoundingClientRect();
+			const left = m.left + m.width / 2 - area.left - tip.offsetWidth / 2;
+			tip.style.left = `${Math.max(0, Math.min(left, area.width - tip.offsetWidth))}px`;
+			tip.style.top = `${m.bottom - area.top + 6}px`;
+		};
+
+		// The Colour by buttons show the marks and key of one view.
+		const buttons = [...map.querySelectorAll<HTMLButtonElement>('[data-view-button]')];
+		for (const button of buttons) {
+			button.addEventListener('click', () => {
+				for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+				for (const part of map.querySelectorAll<HTMLElement>('[data-view-of]')) {
+					part.hidden = part.dataset.viewOf !== button.dataset.viewButton;
+				}
+				hide();
+			});
+		}
+
+		map.addEventListener('mouseover', (e) => show(e.target));
+		map.addEventListener('focusin', (e) => show(e.target));
+		map.addEventListener('mouseleave', hide);
+		map.addEventListener('focusout', hide);
+	}
+</script>

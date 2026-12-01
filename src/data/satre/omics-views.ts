@@ -1,9 +1,11 @@
 // Groups the omics entries by SATRE pillar and capability for the SATRE map,
-// and counts them by status for the lists and the table in the report.
+// and counts them by status and type for the map, the lists and the table in
+// the report.
 
 import { satreRequirements } from './satre';
+import type { SatreRequirement } from './satre';
 import { EntryStatus, omicsEntries, isDifference, isNew, statusLabels } from './omics-entries';
-import type { OmicsEntry } from './omics-entries';
+import type { EntryType, OmicsEntry } from './omics-entries';
 
 export const differences = omicsEntries.filter(isDifference);
 
@@ -33,10 +35,24 @@ export function plural(n: number, one: string, many = `${one}s`): string {
 	return `${n} ${n === 1 ? one : many}`;
 }
 
+/**
+ * A SATRE requirement on the map, and the omics entry on it if there is one.
+ * An entry that agrees no change is not a difference, so its square is grey.
+ */
+export interface MapRequirement {
+	requirement: SatreRequirement;
+	entry?: OmicsEntry;
+}
+
+/**
+ * The entry that colours the square of a requirement, if any.
+ */
+export const differenceOn = (r: MapRequirement) => (r.entry && isDifference(r.entry) ? r.entry : undefined);
+
 export interface CapabilityGroup {
 	index: string;
 	name: string;
-	requirements: (OmicsEntry | undefined)[];
+	requirements: MapRequirement[];
 	newRequirements: OmicsEntry[];
 	differences: OmicsEntry[];
 	overview?: OmicsEntry;
@@ -48,7 +64,7 @@ export interface PillarGroup {
 	capabilities: CapabilityGroup[];
 }
 
-const entryForRequirement = new Map(differences.flatMap((e) => (e.requirement ? [[e.requirement.id, e]] : [])));
+const entryForRequirement = new Map(omicsEntries.flatMap((e) => (e.requirement ? [[e.requirement.id, e]] : [])));
 
 /**
  * The pillars of the map.
@@ -59,14 +75,14 @@ export function pillarGroups(pillars: string[]): PillarGroup[] {
 		index,
 		name: inPillar[0].pillar,
 		capabilities: [...Map.groupBy(inPillar, (r) => r.capabilityIndex)].map(([index, inCapability]) => {
-			const requirements = inCapability.map((r) => entryForRequirement.get(r.id));
+			const requirements = inCapability.map((r) => ({ requirement: r, entry: entryForRequirement.get(r.id) }));
 			const newRequirements = differences.filter((e) => isNew(e) && e.capability === index);
 			return {
 				index,
 				name: inCapability[0].capability,
 				requirements,
 				newRequirements,
-				differences: [...requirements.filter((e) => e !== undefined), ...newRequirements],
+				differences: [...requirements.flatMap((r) => differenceOn(r) ?? []), ...newRequirements],
 				overview: differences.find((e) => !isNew(e) && e.capability === index),
 			};
 		}),
@@ -79,13 +95,36 @@ export function pillarGroups(pillars: string[]): PillarGroup[] {
 export function mapTotals(pillars: PillarGroup[]) {
 	const capabilities = pillars.flatMap((p) => p.capabilities);
 	const requirements = capabilities.flatMap((c) => c.requirements);
-	const asWritten = requirements.filter((e) => e === undefined).length;
+	const onRequirements = requirements.flatMap((r) => differenceOn(r) ?? []);
 
 	return {
 		requirements: requirements.length,
-		asWritten,
-		changed: requirements.length - asWritten,
+		asWritten: requirements.length - onRequirements.length,
+		changed: onRequirements.length,
+		byType: new Map<EntryType, number>(
+			[...Map.groupBy(onRequirements, (e) => e.type)].map(([type, entries]) => [type, entries.length]),
+		),
 		newRequirements: capabilities.flatMap((c) => c.newRequirements).length,
 		byStatus: countByStatus(capabilities.flatMap((c) => c.differences)),
 	};
+}
+
+/**
+ * The views of the SATRE map, which its Colour by buttons switch between.
+ */
+export const MapView = ['status', 'type'] as const;
+export type MapView = (typeof MapView)[number];
+
+/**
+ * The colour of a mark.
+ */
+export type MarkColour = EntryStatus | 'change' | 'note' | 'feedback';
+
+/**
+ * The colour of the mark for an entry in a view.
+ */
+export function markColour(view: MapView, e?: OmicsEntry): MarkColour | undefined {
+	if (!e || !isDifference(e)) return undefined;
+	if (view === 'status') return e.status;
+	return e.type === 'note' ? 'note' : e.type === 'feedback' ? 'feedback' : 'change';
 }
