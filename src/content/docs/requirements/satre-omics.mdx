@@ -40,8 +40,7 @@ Each entry has a **type**:
   These entries are listed under [Reviewed without change](#reviewed-without-change).
 
 Each entry is numbered after the SATRE requirement it is about. For example, [3.2.03](#3-2-03) is the group's change to
-SATRE's own requirement 3.2.03. A new requirement has no SATRE number, so it is numbered within the SATRE capability it
-belongs to, with an N for new. For example, [`3.1.N1`](#3-1-n1) is the first new requirement in capability 3.1.
+SATRE's own requirement 3.2.03, and [3.1.OMICS-1](#3-1-omics-1) is the group's first new requirement in capability 3.1.
 
 Each entry also has a **status**:
 
@@ -314,8 +313,9 @@ changes the infrastructure that the TRE must provide:
 - **Workflow engines.** These create compute and pull containers.
 - **Distributed analytics.** These need a cluster, such as a Spark cluster for Hail.
 
-A researcher cannot reasonably set these up inside their workspace, so the TRE must plan for them. See [2.1.N1](#2-1-n1)
-and [2.1.N3](#2-1-n3). Ordinary command-line bioinformatics tools need no special treatment.
+A researcher cannot reasonably set these up inside their workspace, so the TRE must plan for them. See
+[2.1.OMICS-1](#2-1-omics-1) and [2.1.OMICS-3](#2-1-omics-3). Ordinary command-line bioinformatics tools need no special
+treatment.
 
 <Entry
   id="2.1.12"
@@ -350,7 +350,7 @@ researching. On shared HPC, how segregation works depends on how the TRE is buil
 sign-off.
 
 <Entry
-  id="2.1.N1"
+  id="2.1.OMICS-1"
   capability="2.1"
   title="Dynamic compute"
   topic="Scalable compute"
@@ -385,7 +385,7 @@ The group did not agree whether this should be Mandatory or Recommended, and des
 beneficial for the kinds of omics work that benefit from it.
 
 <Entry
-  id="2.1.N2"
+  id="2.1.OMICS-2"
   capability="2.1"
   title="Shared reference data"
   topic="Workflow management"
@@ -432,7 +432,7 @@ aligning and calling a genome. Pipelines also often name an exact genome build a
 such as a VEP cache, may matter more than shared files.
 
 <Entry
-  id="2.1.N3"
+  id="2.1.OMICS-3"
   capability="2.1"
   title="Workflow engines"
   topic="Workflow management"
@@ -556,7 +556,7 @@ This is closer to cloud quota management than to fixed allocation.
 />
 
 SATRE's guidance already suggests restricting consumption per project in cloud TREs. For how this works in omics, see
-[4.4.N1](#4-4-n1).
+[4.4.OMICS-1](#4-4-omics-1).
 
 ### 2.6 Cyber Resilience
 
@@ -706,9 +706,9 @@ SATRE already requires a deletion policy. The open question for omics is what to
 />
 
 The TRE should provide ways to keep the data in a project to what the project needs, rather than copying whole omics
-datasets into each one. For example, it can give several projects read-only access to a single copy, use API access
-that fetches only the genomic regions or samples needed (see [3.1.N2](#3-1-n2)), use copy-on-write storage, or build a
-project's input from a subset of a cohort. This keeps both risk and storage cost down.
+datasets into each one. For example, it can give several projects read-only access to a single copy, use API access that
+fetches only the genomic regions or samples needed (see [3.1.OMICS-2](#3-1-omics-2)), use copy-on-write storage, or
+build a project's input from a subset of a cohort. This keeps both risk and storage cost down.
 
 The following has been considered:
 
@@ -722,7 +722,7 @@ The following has been considered:
   so researchers training models may want all of the data.
 
 <Entry
-  id="3.1.N1"
+  id="3.1.OMICS-1"
   capability="3.1"
   title="Ingress from archive storage"
   topic="Storage and data lifecycle"
@@ -738,7 +738,7 @@ Omics objects often sit in archive storage because of their size and how rarely 
 days, and faster restores cost more. See `DCREQ‑6` and `DCREQ‑7` in [Data Copying](../data-copying/).
 
 <Entry
-  id="3.1.N2"
+  id="3.1.OMICS-2"
   capability="3.1"
   title="API access to genomic data"
   topic="Storage and data lifecycle"
@@ -944,7 +944,7 @@ Let researchers trade time for cost where their work can tolerate restarts (see 
 Copying](../data-copying/)).
 
 <Entry
-  id="4.4.N1"
+  id="4.4.OMICS-1"
   capability="4.4"
   title="Budget limits"
   topic="Financial and cost management"
@@ -976,7 +976,7 @@ a budget within hours. Platforms differ here:
   limits](https://documentation.dnanexus.com/admin/billing-and-account-management)).
 
 <Entry
-  id="4.4.N2"
+  id="4.4.OMICS-2"
   capability="4.4"
   title="Payment models"
   topic="Financial and cost management"
@@ -992,7 +992,7 @@ a budget within hours. Platforms differ here:
 - invoicing and cost recovery, including subsidised use.
 
 <Entry
-  id="4.4.N3"
+  id="4.4.OMICS-3"
   capability="4.4"
   title="Who pays for what"
   topic="Financial and cost management"

@@ -5,7 +5,7 @@
 // src/content/docs/requirements/satre-omics.mdx. Each one is an <Entry> tag
 // that holds the fields of the entry, followed by its discussion:
 //
-//   <Entry id="2.1.N1" capability="2.1" title="Dynamic compute"
+//   <Entry id="2.1.OMICS-1" capability="2.1" title="Dynamic compute"
 //     topic="Scalable compute" type="new" status="open"
 //     statusText="Open (Meeting #7)." />
 //
@@ -49,7 +49,7 @@ export interface OmicsEntry {
 	 */
 	id: string;
 	/**
-	 * The ID shown to readers, e.g. "2.1.N1" or "General".
+	 * The ID shown to readers, e.g. "2.1.OMICS-1" or "General".
 	 */
 	label: string;
 	/**

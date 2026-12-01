@@ -20,10 +20,10 @@ const { entries } = Astro.props;
 			<li data-topic={e.topic} data-type={e.type} data-status={e.status} data-q={`${e.label} ${e.title}`.toLowerCase()}>
 				<a
 					href={fullEntryHref(e)}
-					class="grid grid-cols-[auto_3.75rem_1fr] items-center gap-x-2.5 rounded-sm px-1 py-1.5 text-inherit no-underline hover:bg-gray-100 sm:grid-cols-[auto_3.75rem_1fr_auto]"
+					class="grid grid-cols-[auto_5.5rem_1fr] items-center gap-x-2.5 rounded-sm px-1 py-1.5 text-inherit no-underline hover:bg-gray-100 sm:grid-cols-[auto_5.5rem_1fr_auto]"
 				>
 					<Mark status={e.status} round={isNew(e)} />
-					<span class="tabular-nums text-gray-600">{e.label}</span>
+					<span class="whitespace-nowrap tabular-nums text-gray-600">{e.label}</span>
 					<span class="font-semibold">{e.title}</span>
 					<span class="col-start-3 flex items-center gap-2 text-xs text-gray-500 sm:col-start-auto">
 						<span class="w-[4.75rem]"><TypeBadge type={e.type} /></span>
