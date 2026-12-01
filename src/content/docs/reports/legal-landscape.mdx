@@ -395,6 +395,77 @@ obvious candidate) is a far more realistic route than creating a new one. A plau
 is one of the earlier vehicles proving the model first, with the operator role later formalised within,
 or transferred to, a government body once the case for national infrastructure is established.
 
+#### Private Company (Pty Ltd) as Contracted Operator
+
+A proprietary company limited by shares under the *Corporations Act 2001* (Cth) acts as the trusted operator.
+This would typically be a commercial TRE or genomics platform vendor (such as Aridhia, Lifebit or DNAnexus),
+operating through an Australian-incorporated entity — often a subsidiary of an overseas parent.
+Internationally this pattern is well established: Genomics England's research environment and the
+UK Biobank Research Analysis Platform are both delivered by commercial platform providers under contract.
+
+The company could fund its operations in one of two ways:
+
+- **Cost recovery** — charging researchers (access and compute fees) and/or data custodians (hosting fees)
+  directly for use of the service
+- **Government contract** — more likely in practice, a government body (e.g. Genomics Australia or a
+  department of health) procures the service and funds the bulk of operations, with the company delivering
+  against a contract that specifies service levels, security requirements, and governance obligations.
+  Some residual cost recovery for compute-heavy use may sit on top
+
+In the government-contract case the legally significant relationship shifts. The contracting agency, not
+the company, becomes the natural home for the governance layer — it sets the terms, holds the company to
+account, and can re-tender the service. The company is a pure operator, which is close to the thin role
+argued for earlier.
+
+**Pros**
+
+- Speed and maturity: existing products, security certifications (e.g. ISO 27001, IRAP), and operational
+  teams can be deployed far faster than building an operator from scratch
+- Neutral between institutions: a vendor is not itself a custodian and does not belong to any one
+  participating institute
+- Accountability is contractual and enforceable — service levels, security obligations, audit rights,
+  and termination rights can all be specified and tested at tender
+- Risk transfer: operational and some liability risk sits with the company rather than with a host
+  institution or a newly formed NFP
+- Clean IP position is achievable by contract: the company claims nothing over data or outputs, with
+  any platform IP remaining the vendor's and licensed for the term
+
+**Cons**
+
+- Social licence: public and participant attitudes towards commercial involvement in genomic data are
+  generally more cautious than towards universities or government. A profit-making operator, even a
+  purely technical one, may be perceived as a step towards commercialisation of participant data. This
+  would need to be addressed explicitly in consent materials and public communication
+- Profit motive and conflicts of interest: the company's incentives (growth, other commercial
+  customers, including pharma) are not necessarily aligned with custodians'. Contracts must prohibit
+  secondary use, aggregation, and use of data or metadata for the company's own purposes
+- Foreign ownership and jurisdiction: an Australian subsidiary of an overseas parent may raise
+  questions about overseas disclosure (APP 8), access by overseas staff for support, and exposure to
+  foreign legal process (e.g. the US *CLOUD Act* for US-parented companies). Data residency and
+  personnel controls would need specific legal advice
+- Change of control: the company, or its parent, may be acquired, restructured, or exit the Australian
+  market. Contracts need change-of-control, step-in, transition-out, and data-return provisions
+- Vendor lock-in: proprietary platforms make it costly to change operators at re-tender, weakening the
+  contracting party's practical leverage over time. Open standards (e.g. GA4GH APIs) and exit plans
+  should be contractual requirements
+- Governance representation: custodians are customers (or, under a government contract, third-party
+  beneficiaries), not members. Any custodian voice in governance has to be built into the contract or
+  into a separate governance body
+- Cost-recovery funding is fragile: fees charged to researchers can deter use, disadvantage
+  less-resourced groups, and leave the service exposed if demand falls short
+- Contract cycles: government contracts are typically re-tendered every few years, which creates
+  continuity risk for an infrastructure meant to be enduring
+
+**Assessment**: Viable mainly in the government-contract form. Cost recovery alone is unlikely to
+sustain a national service, and puts the price of the infrastructure directly onto researchers and
+custodians. Under a government contract, the model separates *governance* (held by the government
+body that procures the service) from *operation* (performed by the company). This mirrors the
+partnership idea raised under the national-facility option, and draws on commercial maturity while
+keeping decision-making authority in public hands. The main risks are social licence, foreign
+ownership and jurisdiction, and lock-in. All of these can be reduced through contract terms but not
+removed. This vehicle is therefore best seen as a delivery partner to one of the governance vehicles
+above, rather than as the trusted operator standing alone.
+
 ### Summary
 
 This report has argued that a plausible legal landscape for national genomics infrastructure would
@@ -409,6 +480,10 @@ of this genomics infrastructure, and concludes that none is a clear winner on ev
 Hosting within a university or research institute is the fastest way to start. A company limited
 by guarantee is the most proven long-term vehicle for trusted national research infrastructure. A
 government statutory body offers the strongest claim to neutrality, but is the slowest and least
-controllable path. It is time to start the discussion amongst data custodians of significant
+controllable path. A private company is the fastest route to a mature platform. It works best as
+a contracted operator under a governance body, typically a government agency, rather than as the
+trusted operator on its own.
+
+It is time to start the discussion amongst data custodians of significant
 genomic resources about their preferences for models of national genomic infrastructure - it is hoped
 that this report can be part of the start of that conversation.
